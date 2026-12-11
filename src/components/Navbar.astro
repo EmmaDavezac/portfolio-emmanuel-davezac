@@ -1,0 +1,307 @@
+---
+import { Mail, Menu, X } from "lucide-astro";
+import type { Lang } from "../data/projects";
+import { portfolioCopy } from "../i18n/portfolio";
+
+interface Props {
+  lang?: Lang;
+  isHome?: boolean;
+  projectSlug?: string;
+  preserveUrlOnSwitch?: boolean;
+}
+
+const { lang = "es", isHome = true, projectSlug, preserveUrlOnSwitch = false } = Astro.props;
+const copy = portfolioCopy;
+const otherLang: Lang = lang === "en" ? "es" : "en";
+
+const homeEs = "/";
+const homeEn = "/en/";
+const homeHref = lang === "en" ? homeEn : homeEs;
+
+const switchEs = isHome ? "/" : `/proyectos/${projectSlug}/`;
+const switchEn = isHome ? "/en/" : `/en/proyectos/${projectSlug}/`;
+const switchHref = otherLang === "en" ? switchEn : switchEs;
+
+const contactEsHref = "#contacto";
+const contactEnHref = "#contacto";
+const contactHref = "#contacto";
+
+const navItems = [
+  { id: "proyectos", label: copy.nav.projects },
+  { id: "experiencia", label: copy.nav.experience },
+  { id: "skills", label: copy.nav.skills },
+  { id: "educacion", label: copy.nav.education },
+];
+---
+
+<a
+  href="#main-content"
+  data-i18n
+  data-es={copy.nav.skipToContent.es}
+  data-en={copy.nav.skipToContent.en}
+  class="skip-link"
+>{copy.nav.skipToContent[lang]}</a>
+
+<header
+  id="site-header"
+  data-is-home={String(isHome)}
+  class="site-header fixed top-0 inset-x-0 z-50 border-b border-line/60 bg-bg/75 backdrop-blur-md transition-all duration-300"
+>
+  <div class="h-px w-full bg-gradient-to-r from-transparent via-amber/35 to-transparent opacity-80"></div>
+
+  <nav
+    class="max-w-7xl xl:max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4"
+    aria-label={copy.nav.ariaLabel[lang]}
+    data-aria-es={copy.nav.ariaLabel.es}
+    data-aria-en={copy.nav.ariaLabel.en}
+  >
+    <!-- Brand -->
+    <a
+      href={isHome ? "#top" : homeHref}
+      data-href-es={isHome ? "#top" : homeEs}
+      data-href-en={isHome ? "#top" : homeEn}
+      class="group inline-flex items-center gap-2 rounded-full border border-line/70 bg-surface/80 px-3 py-1.5 font-display text-sm font-semibold tracking-tight text-slate-100 transition-all duration-200 hover:border-amber/50 hover:bg-surface2"
+      aria-label={copy.nav.homeAria[lang]}
+      data-aria-es={copy.nav.homeAria.es}
+      data-aria-en={copy.nav.homeAria.en}
+    >
+      <span class="h-1.5 w-1.5 rounded-full bg-amber transition-transform duration-200 group-hover:scale-125"></span>
+      <span>ED<span class="text-amber">.</span></span>
+    </a>
+
+    <!-- Desktop Pill Navigation -->
+    <div
+      class="hidden md:flex items-center gap-1 rounded-full border border-line/80 bg-surface/80 p-1 font-mono text-xs text-slate-400 shadow-[0_4px_20px_rgba(0,0,0,0.2)] backdrop-blur-md"
+    >
+      {navItems.map((item) => {
+        const hrefEs = isHome ? `#${item.id}` : `/#${item.id}`;
+        const hrefEn = isHome ? `#${item.id}` : `/en/#${item.id}`;
+        const href = lang === "en" ? hrefEn : hrefEs;
+        const isProjectDetailActive = !isHome && item.id === "proyectos";
+
+        return (
+          <a
+            href={href}
+            data-href-es={hrefEs}
+            data-href-en={hrefEn}
+            data-nav-section={item.id}
+            data-i18n
+            data-es={item.label.es}
+            data-en={item.label.en}
+            aria-current={isProjectDetailActive ? "page" : undefined}
+            class:list={[
+              "nav-link w-[6.75rem] lg:w-[7rem] rounded-full py-1.5 text-center transition-all duration-200",
+              isProjectDetailActive
+                ? "nav-link-active"
+                : "text-slate-400 hover:text-slate-100 hover:bg-surface2/80",
+            ]}
+          >
+            {item.label[lang]}
+          </a>
+        );
+      })}
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2.5">
+      <a
+        data-language-switch
+        data-active-lang={lang}
+        data-switch-es={switchEs}
+        data-switch-en={switchEn}
+        data-preserve-url={preserveUrlOnSwitch ? "true" : undefined}
+        href={switchHref}
+        class="lang-switch relative inline-flex h-9 items-center rounded-full border border-line/80 bg-surface/90 p-1 font-mono text-[11px] transition-colors hover:border-amber/50"
+        aria-label={copy.nav.switchAria[lang]}
+        data-aria-switch-es="Cambiar a inglés"
+        data-aria-switch-en="Switch to Spanish"
+      >
+        <span class="lang-switch-indicator" aria-hidden="true"></span>
+        <span
+          data-lang-option="es"
+          class:list={[
+            "relative z-10 inline-flex h-7 w-8 items-center justify-center rounded-full transition-colors duration-200",
+            lang === "es" ? "text-amber font-semibold" : "text-slate-400",
+          ]}
+        >ES</span>
+        <span
+          data-lang-option="en"
+          class:list={[
+            "relative z-10 inline-flex h-7 w-8 items-center justify-center rounded-full transition-colors duration-200",
+            lang === "en" ? "text-amber font-semibold" : "text-slate-400",
+          ]}
+        >EN</span>
+      </a>
+
+      <a
+        href={contactHref}
+        data-href-es={contactEsHref}
+        data-href-en={contactEnHref}
+        data-nav-cta="contacto"
+        class="hidden sm:inline-flex w-[7.5rem] items-center justify-center gap-1.5 rounded-full border border-amber/40 bg-amber/10 py-1.5 font-mono text-xs font-medium text-amber transition-all duration-200 hover:bg-amber hover:text-slate-950 hover:shadow-[0_0_20px_rgba(242,177,52,0.25)]"
+      >
+        <Mail size={13} class="shrink-0" />
+        <span
+          data-i18n
+          data-es={copy.nav.contact.es}
+          data-en={copy.nav.contact.en}
+        >{copy.nav.contact[lang]}</span>
+      </a>
+
+      <button
+        id="mobile-menu-button"
+        type="button"
+        class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-line/80 bg-surface/90 text-slate-300 transition-colors hover:border-amber/60 hover:text-amber"
+        aria-label={copy.nav.openMenuAria[lang]}
+        data-open-es={copy.nav.openMenuAria.es}
+        data-open-en={copy.nav.openMenuAria.en}
+        data-close-es={copy.nav.closeMenuAria.es}
+        data-close-en={copy.nav.closeMenuAria.en}
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <Menu size={18} id="menu-icon" />
+        <X size={18} id="menu-close-icon" class="hidden" />
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden border-t border-line/60 bg-bg/95 px-5 py-4 backdrop-blur-lg"
+  >
+    <div class="mx-auto max-w-7xl flex flex-col gap-1.5 font-mono text-sm">
+      {navItems.map((item) => {
+        const hrefEs = isHome ? `#${item.id}` : `/#${item.id}`;
+        const hrefEn = isHome ? `#${item.id}` : `/en/#${item.id}`;
+        const href = lang === "en" ? hrefEn : hrefEs;
+
+        return (
+          <a
+            href={href}
+            data-href-es={hrefEs}
+            data-href-en={hrefEn}
+            data-i18n
+            data-es={item.label.es}
+            data-en={item.label.en}
+            class="mobile-nav-link rounded-lg border border-transparent px-3.5 py-2.5 text-slate-300 transition-colors hover:border-line hover:bg-surface2/80 hover:text-amber"
+          >
+            {item.label[lang]}
+          </a>
+        );
+      })}
+      <a
+        href={contactHref}
+        data-href-es={contactEsHref}
+        data-href-en={contactEnHref}
+        class="mobile-nav-link sm:hidden mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-amber/40 bg-amber/10 px-4 py-2.5 font-mono text-xs font-medium text-amber transition-colors hover:bg-amber hover:text-slate-950"
+      >
+        <Mail size={14} />
+        <span
+          data-i18n
+          data-es={copy.nav.contact.es}
+          data-en={copy.nav.contact.en}
+        >{copy.nav.contact[lang]}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const siteHeader = document.getElementById("site-header");
+  const isHomePage = siteHeader?.dataset.isHome === "true";
+
+  const syncHeaderScroll = () => {
+    siteHeader?.classList.toggle("is-scrolled", window.scrollY > 12);
+  };
+  syncHeaderScroll();
+  window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+
+  const mobileMenuButton = document.getElementById("mobile-menu-button");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const menuIcon = document.getElementById("menu-icon");
+  const menuCloseIcon = document.getElementById("menu-close-icon");
+
+  function setMobileMenu(open: boolean) {
+    const currentLang = document.documentElement.lang === "en" ? "en" : "es";
+    mobileMenu?.classList.toggle("hidden", !open);
+    menuIcon?.classList.toggle("hidden", open);
+    menuCloseIcon?.classList.toggle("hidden", !open);
+    mobileMenuButton?.setAttribute("aria-expanded", String(open));
+    const ariaAttr = open
+      ? `data-close-${currentLang}`
+      : `data-open-${currentLang}`;
+    const label = mobileMenuButton?.getAttribute(ariaAttr);
+    if (label) {
+      mobileMenuButton?.setAttribute("aria-label", label);
+    }
+    document.body.classList.toggle("mobile-menu-open", open);
+  }
+
+  mobileMenuButton?.addEventListener("click", () => {
+    setMobileMenu(mobileMenuButton.getAttribute("aria-expanded") !== "true");
+  });
+
+  document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+    link.addEventListener("click", () => setMobileMenu(false));
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 768) setMobileMenu(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobileMenuButton?.getAttribute("aria-expanded") === "true") {
+      setMobileMenu(false);
+    }
+  });
+
+  if (isHomePage) {
+    const navLinks = document.querySelectorAll<HTMLAnchorElement>("[data-nav-section]");
+    const contactCta = document.querySelector<HTMLAnchorElement>("[data-nav-cta='contacto']");
+    const sectionIds = [...Array.from(navLinks).map((link) => link.dataset.navSection || ""), "contacto"];
+    const navSections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => Boolean(section));
+
+    const setActiveSection = (id: string) => {
+      navLinks.forEach((link) => {
+        const active = link.dataset.navSection === id;
+        link.classList.toggle("nav-link-active", active);
+        link.classList.toggle("text-slate-400", !active);
+        if (active) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+
+      if (contactCta) {
+        const isContact = id === "contacto";
+        contactCta.classList.toggle("bg-amber", isContact);
+        contactCta.classList.toggle("text-slate-950", isContact);
+        contactCta.classList.toggle("bg-amber/10", !isContact);
+        contactCta.classList.toggle("text-amber", !isContact);
+      }
+    };
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visible?.target.id) {
+          setActiveSection(visible.target.id);
+        }
+      },
+      {
+        rootMargin: "-20% 0px -55% 0px",
+        threshold: [0.05, 0.15, 0.3, 0.5],
+      },
+    );
+
+    navSections.forEach((section) => sectionObserver.observe(section));
+  }
+</script>

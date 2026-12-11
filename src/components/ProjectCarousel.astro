@@ -1,11 +1,18 @@
 ---
+import type { Lang } from "../data/projects";
+import { portfolioCopy } from "../i18n/portfolio";
+
 interface Props {
   projectName: string;
   totalImages: number;
   alt: string;
+  altEn?: string;
+  lang?: Lang;
+  priority?: boolean;
 }
 
-const { projectName, totalImages, alt } = Astro.props;
+const { projectName, totalImages, alt, altEn = alt, lang = "es", priority = false } = Astro.props;
+const c = portfolioCopy.carousel;
 const images = Array.from({ length: totalImages }, (_, i) => 
   `/projects/${projectName}-${i + 1}.webp`
 );
@@ -13,7 +20,7 @@ const carouselId = `carousel-${projectName}`;
 ---
 
 <div 
-  class="carousel-container relative w-full overflow-hidden rounded-lg bg-surface2 border border-line select-none group/carousel" 
+  class="carousel-container relative w-full overflow-hidden rounded-lg bg-surface2 border border-line select-none group/carousel cursor-zoom-in" 
   id={carouselId} 
   data-total={totalImages}
 >
@@ -21,7 +28,11 @@ const carouselId = `carousel-${projectName}`;
     <div class="w-full aspect-[16/10] sm:aspect-[16/9] max-h-72 overflow-hidden bg-surface2 flex items-center justify-center">
       <img 
         src="/project-placeholder.svg" 
-        alt={`${alt} — vista previa no disponible`}
+        alt={lang === "en" ? `${altEn} — ${c.noPreview.en}` : `${alt} — ${c.noPreview.es}`}
+        data-alt-es={`${alt} — ${c.noPreview.es}`}
+        data-alt-en={`${altEn} — ${c.noPreview.en}`}
+        width="1280"
+        height="720"
         loading="lazy"
         decoding="async"
         class="w-full h-full object-cover object-center transition-transform duration-500 group-hover/carousel:scale-[1.02]"
@@ -33,10 +44,15 @@ const carouselId = `carousel-${projectName}`;
         <div class="carousel-slide w-full shrink-0 aspect-[16/10] sm:aspect-[16/9] max-h-72 overflow-hidden bg-surface2 flex items-center justify-center">
           <img 
             src={src} 
-            alt={`${alt} — captura ${index + 1}`}
+            alt={lang === "en" ? `${altEn} — ${c.screenshot.en} ${index + 1}` : `${alt} — ${c.screenshot.es} ${index + 1}`}
+            data-alt-es={`${alt} — ${c.screenshot.es} ${index + 1}`}
+            data-alt-en={`${altEn} — ${c.screenshot.en} ${index + 1}`}
+            data-fallback-src="/project-placeholder.svg"
+            width="1280"
+            height="720"
             loading={index === 0 ? "eager" : "lazy"}
+            fetchpriority={priority && index === 0 ? "high" : undefined}
             decoding="async"
-            onerror="this.onerror=null; this.src='/project-placeholder.svg';"
             class="w-full h-full object-cover object-center transition-transform duration-500 group-hover/carousel:scale-[1.02]"
           />
         </div>
@@ -44,13 +60,30 @@ const carouselId = `carousel-${projectName}`;
     </div>
   )}
   
+  {totalImages > 0 && (
+    <button
+      type="button"
+      class="carousel-expand absolute bottom-2.5 right-2.5 z-10 h-9 rounded-md border border-line/80 bg-bg/85 px-2.5 text-slate-200 backdrop-blur flex items-center gap-1.5 transition-all opacity-100 sm:opacity-0 sm:group-hover/carousel:opacity-100 hover:border-amber hover:text-amber focus:opacity-100 focus-visible:text-amber cursor-pointer shadow-lg"
+      aria-label={c.expandAria[lang]}
+      data-aria-es={c.expandAria.es}
+      data-aria-en={c.expandAria.en}
+    >
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+      </svg>
+      <span class="hidden sm:inline w-11 text-center font-mono text-[10px]" data-i18n data-es={c.expand.es} data-en={c.expand.en}>{c.expand[lang]}</span>
+    </button>
+  )}
+
   {totalImages > 1 && (
     <>
       <!-- Botón Anterior -->
       <button 
         type="button"
         class="carousel-prev absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-surface/85 hover:bg-surface text-slate-200 hover:text-amber border border-line/80 backdrop-blur flex items-center justify-center transition-all opacity-80 sm:opacity-0 group-hover/carousel:opacity-100 focus:opacity-100 hover:scale-110 cursor-pointer shadow-lg"
-        aria-label="Imagen anterior"
+        aria-label={c.prevAria[lang]}
+        data-aria-es={c.prevAria.es}
+        data-aria-en={c.prevAria.en}
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
@@ -61,7 +94,9 @@ const carouselId = `carousel-${projectName}`;
       <button 
         type="button"
         class="carousel-next absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-surface/85 hover:bg-surface text-slate-200 hover:text-amber border border-line/80 backdrop-blur flex items-center justify-center transition-all opacity-80 sm:opacity-0 group-hover/carousel:opacity-100 focus:opacity-100 hover:scale-110 cursor-pointer shadow-lg"
-        aria-label="Imagen siguiente"
+        aria-label={c.nextAria[lang]}
+        data-aria-es={c.nextAria.es}
+        data-aria-en={c.nextAria.en}
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
@@ -73,23 +108,109 @@ const carouselId = `carousel-${projectName}`;
         <span class="carousel-counter-current text-slate-200 font-semibold">1</span>/{totalImages}
       </div>
 
-      <!-- Puntos (Dots) interactivos -->
-      <div class="carousel-dots absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-bg/70 backdrop-blur border border-line/50">
-        {images.map((_, index) => (
-          <button
-            type="button"
-            class={`carousel-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer ${index === 0 ? 'w-5 bg-amber' : 'w-1.5 bg-slate-500/60 hover:bg-slate-400'}`}
-            data-index={index}
-            aria-label={`Ir a imagen ${index + 1}`}
-          />
-        ))}
-      </div>
+      {totalImages <= 7 && (
+        <div class="carousel-dots absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-bg/70 backdrop-blur border border-line/50">
+          {images.map((_, index) => (
+            <button
+              type="button"
+              class={`carousel-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer ${index === 0 ? 'w-5 bg-amber' : 'w-1.5 bg-slate-500/60 hover:bg-slate-400'}`}
+              data-index={index}
+              aria-label={`${c.gotoAria[lang]} ${index + 1}`}
+              data-aria-es={`${c.gotoAria.es} ${index + 1}`}
+              data-aria-en={`${c.gotoAria.en} ${index + 1}`}
+            />
+          ))}
+        </div>
+      )}
     </>
   )}
 </div>
 
+{totalImages > 0 && (
+  <dialog
+    id={`lightbox-${projectName}`}
+    class="carousel-lightbox m-auto h-[92vh] w-[92vw] overflow-hidden rounded-lg border border-line bg-bg p-2 text-slate-100 shadow-2xl"
+  >
+    <button
+      type="button"
+      class="carousel-lightbox-close absolute right-4 top-4 z-30 h-10 w-10 rounded-full border border-line bg-bg/90 text-slate-200 backdrop-blur flex items-center justify-center transition-colors hover:border-amber hover:text-amber cursor-pointer"
+      aria-label={c.closeAria[lang]}
+      data-aria-es={c.closeAria.es}
+      data-aria-en={c.closeAria.en}
+    >
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+
+    <div class="relative h-full w-full overflow-hidden">
+      <div class="carousel-lightbox-track flex h-full w-full transition-transform duration-500 ease-out will-change-transform">
+        {images.map((src, index) => (
+          <div class="carousel-lightbox-slide flex h-full w-full shrink-0 items-center justify-center">
+            <img
+              data-src={src}
+              alt={lang === "en" ? `${altEn} — ${c.enlargedScreenshot.en} ${index + 1}` : `${alt} — ${c.enlargedScreenshot.es} ${index + 1}`}
+              data-alt-es={`${alt} — ${c.enlargedScreenshot.es} ${index + 1}`}
+              data-alt-en={`${altEn} — ${c.enlargedScreenshot.en} ${index + 1}`}
+              loading="lazy"
+              decoding="async"
+              class="max-h-[88vh] max-w-[88vw] object-contain"
+            />
+          </div>
+        ))}
+      </div>
+
+      {totalImages > 1 && (
+        <>
+          <button
+            type="button"
+            class="carousel-lightbox-prev absolute left-3 top-1/2 z-20 h-11 w-11 -translate-y-1/2 rounded-full border border-line bg-bg/85 text-slate-200 backdrop-blur flex items-center justify-center transition-colors hover:border-amber hover:text-amber cursor-pointer"
+            aria-label={c.prevLightboxAria[lang]}
+            data-aria-es={c.prevLightboxAria.es}
+            data-aria-en={c.prevLightboxAria.en}
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="carousel-lightbox-next absolute right-3 top-1/2 z-20 h-11 w-11 -translate-y-1/2 rounded-full border border-line bg-bg/85 text-slate-200 backdrop-blur flex items-center justify-center transition-colors hover:border-amber hover:text-amber cursor-pointer"
+            aria-label={c.nextLightboxAria[lang]}
+            data-aria-es={c.nextLightboxAria.es}
+            data-aria-en={c.nextLightboxAria.en}
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <div class="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-md border border-line/60 bg-bg/80 px-3 py-1 font-mono text-xs text-slate-400 backdrop-blur">
+            <span class="carousel-lightbox-counter text-slate-200">1</span>/{totalImages}
+          </div>
+        </>
+      )}
+    </div>
+  </dialog>
+)}
+
 <script>
   function setupCarousels() {
+    document.querySelectorAll<HTMLImageElement>('img[data-fallback-src]').forEach((img) => {
+      if (img.dataset.fallbackBound === 'true') return;
+      img.dataset.fallbackBound = 'true';
+      const applyFallback = () => {
+        const fallback = img.dataset.fallbackSrc;
+        if (fallback && img.getAttribute('src') !== fallback) {
+          img.setAttribute('src', fallback);
+        }
+      };
+      img.addEventListener('error', applyFallback, { once: true });
+      if (img.complete && img.naturalWidth === 0) {
+        applyFallback();
+      }
+    });
+
     document.querySelectorAll('.carousel-container').forEach((container) => {
       const carousel = container as HTMLElement;
       if (carousel.dataset.initialized === 'true') return;
@@ -100,17 +221,89 @@ const carouselId = `carousel-${projectName}`;
       const nextBtn = carousel.querySelector('.carousel-next') as HTMLButtonElement | null;
       const dots = carousel.querySelectorAll('.carousel-dot') as NodeListOf<HTMLButtonElement>;
       const counterCurrent = carousel.querySelector('.carousel-counter-current') as HTMLElement | null;
+      const expandBtn = carousel.querySelector('.carousel-expand') as HTMLButtonElement | null;
       const total = parseInt(carousel.dataset.total || '1', 10);
 
-      if (!track || total <= 1) return;
+      if (!track) return;
 
+      const lightbox = document.getElementById(`lightbox-${carousel.id.replace('carousel-', '')}`) as HTMLDialogElement | null;
+      const lightboxTrack = lightbox?.querySelector('.carousel-lightbox-track') as HTMLElement | null;
+      const lightboxPrev = lightbox?.querySelector('.carousel-lightbox-prev') as HTMLButtonElement | null;
+      const lightboxNext = lightbox?.querySelector('.carousel-lightbox-next') as HTMLButtonElement | null;
+      const lightboxCounter = lightbox?.querySelector('.carousel-lightbox-counter') as HTMLElement | null;
+      const closeLightboxBtn = lightbox?.querySelector('.carousel-lightbox-close') as HTMLButtonElement | null;
+      const lightboxImages = lightbox?.querySelectorAll('.carousel-lightbox-slide img') as NodeListOf<HTMLImageElement> | undefined;
       let currentIndex = 0;
+
+      function hydrateLightboxImages(index: number) {
+        if (!lightboxImages || lightboxImages.length === 0) return;
+        const indices = [
+          index,
+          (index + 1) % total,
+          (index - 1 + total) % total,
+        ];
+        indices.forEach((idx) => {
+          const img = lightboxImages[idx];
+          if (img && img.dataset.src && !img.getAttribute('src')) {
+            img.setAttribute('src', img.dataset.src);
+          }
+        });
+      }
+
+      function updateLightboxSlide(index: number) {
+        hydrateLightboxImages(index);
+        if (lightboxTrack) {
+          lightboxTrack.style.transform = `translateX(-${index * 100}%)`;
+        }
+        if (lightboxCounter) {
+          lightboxCounter.textContent = String(index + 1);
+        }
+      }
+
+      function openLightbox() {
+        if (lightbox) {
+          updateLightboxSlide(currentIndex);
+          lightbox.showModal();
+          document.body.classList.add('carousel-modal-open');
+        }
+      }
+
+      expandBtn?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox();
+      });
+
+      carousel.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        if (target.closest('.carousel-prev, .carousel-next, .carousel-dot, .carousel-expand')) return;
+        openLightbox();
+      });
+
+      function closeLightbox() {
+        lightbox?.close();
+      }
+
+      closeLightboxBtn?.addEventListener('click', closeLightbox);
+      lightbox?.addEventListener('close', () => {
+        document.body.classList.remove('carousel-modal-open');
+      });
+      lightbox?.addEventListener('cancel', () => {
+        document.body.classList.remove('carousel-modal-open');
+      });
+      lightbox?.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+
+      if (total <= 1) return;
 
       function updateSlide(index: number) {
         currentIndex = (index + total) % total;
         if (track) {
           track.style.transform = `translateX(-${currentIndex * 100}%)`;
         }
+
+        updateLightboxSlide(currentIndex);
 
         if (counterCurrent) {
           counterCurrent.textContent = String(currentIndex + 1);
@@ -131,8 +324,18 @@ const carouselId = `carousel-${projectName}`;
         updateSlide(currentIndex - 1);
       });
 
+      lightboxPrev?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        updateSlide(currentIndex - 1);
+      });
+
       nextBtn?.addEventListener('click', (e) => {
         e.preventDefault();
+        e.stopPropagation();
+        updateSlide(currentIndex + 1);
+      });
+
+      lightboxNext?.addEventListener('click', (e) => {
         e.stopPropagation();
         updateSlide(currentIndex + 1);
       });
@@ -165,6 +368,33 @@ const carouselId = `carousel-${projectName}`;
           }
         }
       }, { passive: true });
+
+      let lightboxTouchStartX = 0;
+      lightbox?.addEventListener('touchstart', (e: TouchEvent) => {
+        lightboxTouchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      lightbox?.addEventListener('touchend', (e: TouchEvent) => {
+        const diff = lightboxTouchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 40) {
+          updateSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+      }, { passive: true });
+
+      document.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (!lightbox?.open) return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          updateSlide(currentIndex - 1);
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          updateSlide(currentIndex + 1);
+        }
+        if (e.key === 'Escape') {
+          document.body.classList.remove('carousel-modal-open');
+          lightbox?.close();
+        }
+      });
     });
   }
 

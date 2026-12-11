@@ -1,0 +1,427 @@
+---
+import sharp from "sharp";
+import "../styles/global.css";
+import Navbar from "./Navbar.astro";
+import Footer from "./Footer.astro";
+import TechTooltip from "./TechTooltip.astro";
+import ProjectCarousel from "./ProjectCarousel.astro";
+import { projects, type Lang, type ProjectData } from "../data/projects";
+import { portfolioCopy } from "../i18n/portfolio";
+import { getProjectChipTooltip } from "../i18n/tooltips";
+import { ArrowLeft, ExternalLink, Github } from "lucide-astro";
+
+interface Props {
+  project: ProjectData;
+  lang?: Lang;
+}
+
+const { project, lang = "es" } = Astro.props;
+const copy = portfolioCopy;
+
+const statusClasses = {
+  emerald: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
+  amber: "border-amber/40 bg-amber/10 text-amber",
+  cyan: "border-cyan-500/40 bg-cyan-500/10 text-cyan-300",
+};
+
+const currentIndex = projects.findIndex((item) => item.slug === project.slug);
+const prevProjectIndex = (currentIndex - 1 + projects.length) % projects.length;
+const nextProjectIndex = (currentIndex + 1) % projects.length;
+const prevProject = projects[prevProjectIndex];
+const nextProject = projects[nextProjectIndex];
+
+const esUrl = `https://portfolio-emmanuel-davezac.vercel.app/proyectos/${project.slug}/`;
+const enUrl = `https://portfolio-emmanuel-davezac.vercel.app/en/proyectos/${project.slug}/`;
+const projectUrl = lang === "en" ? enUrl : esUrl;
+
+const pageTitleEs = `${project.name.es} — Emmanuel Davezac`;
+const pageTitleEn = `${project.name.en} — Emmanuel Davezac`;
+
+const projectSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: project.name[lang],
+  description: project.summary[lang],
+  datePublished: project.year[lang],
+  url: projectUrl,
+  image: `https://portfolio-emmanuel-davezac.vercel.app${project.images[0]}`,
+  author: {
+    "@type": "Person",
+    name: "Emmanuel Davezac",
+    url:
+      lang === "en"
+        ? "https://portfolio-emmanuel-davezac.vercel.app/en/"
+        : "https://portfolio-emmanuel-davezac.vercel.app/",
+  },
+  keywords: project.technologies.join(", "),
+};
+
+const homeEs = "/";
+const homeEn = "/en/";
+const homeHref = lang === "en" ? homeEn : homeEs;
+
+let ogImageWidth = 1200;
+let ogImageHeight = 630;
+if (project.images[0]) {
+  try {
+    const cwd = (globalThis as { process?: { cwd?: () => string } }).process?.cwd?.() || ".";
+    const imgPath = `${cwd}/public${project.images[0]}`;
+    const meta = await sharp(imgPath).metadata();
+    if (meta.width && meta.height) {
+      ogImageWidth = meta.width;
+      ogImageHeight = meta.height;
+    }
+  } catch {
+    // Fallback to default dimensions
+  }
+}
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{lang === "en" ? pageTitleEn : pageTitleEs}</title>
+    <meta name="description" content={project.summary[lang]} />
+    <meta
+      name="keywords"
+      content={`${project.name[lang]}, Emmanuel Davezac, ${project.technologies.join(", ")}, ${project.origin[lang]}`}
+    />
+    <meta name="author" content="Emmanuel Davezac" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0F172A" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={lang === "en" ? pageTitleEn : pageTitleEs} />
+    <meta property="og:description" content={project.summary[lang]} />
+    <meta property="og:url" content={projectUrl} />
+    <meta
+      property="og:image"
+      content={`https://portfolio-emmanuel-davezac.vercel.app${project.images[0]}`}
+    />
+    <meta property="og:image:width" content={String(ogImageWidth)} />
+    <meta property="og:image:height" content={String(ogImageHeight)} />
+    <meta property="og:image:alt" content={project.name[lang]} />
+    <meta property="og:site_name" content={copy.projectDetail.siteName[lang]} />
+    <meta property="og:locale" content={copy.meta.ogLocale[lang]} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={lang === "en" ? pageTitleEn : pageTitleEs} />
+    <meta name="twitter:description" content={project.summary[lang]} />
+    <meta
+      name="twitter:image"
+      content={`https://portfolio-emmanuel-davezac.vercel.app${project.images[0]}`}
+    />
+    <meta name="twitter:image:alt" content={project.name[lang]} />
+    <link rel="canonical" href={projectUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(projectSchema)}></script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body
+    class="font-sans text-slate-300 antialiased"
+    data-page-title-es={pageTitleEs}
+    data-page-title-en={pageTitleEn}
+    data-page-desc-es={project.summary.es}
+    data-page-desc-en={project.summary.en}
+  >
+    <Navbar lang={lang} isHome={false} projectSlug={project.slug} />
+
+    <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl px-6 pb-20 pt-28 sm:px-8 lg:px-12 lg:pt-36">
+      <a
+        id="back-to-projects"
+        href={`${homeHref}#proyectos`}
+        data-href-es="/#proyectos"
+        data-href-en="/en/#proyectos"
+        class="mb-8 inline-flex items-center gap-2 font-mono text-xs text-slate-400 transition-colors hover:text-amber"
+      >
+        <ArrowLeft size={15} />
+        <span
+          data-i18n
+          data-es={copy.projectDetail.backToProjects.es}
+          data-en={copy.projectDetail.backToProjects.en}
+        >{copy.projectDetail.backToProjects[lang]}</span>
+      </a>
+
+      <section class="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+        <div class="overflow-hidden rounded-lg border border-line bg-surface2">
+          <ProjectCarousel
+            projectName={project.carouselName}
+            totalImages={project.images.length}
+            alt={project.name.es}
+            altEn={project.name.en}
+            lang={lang}
+            priority={true}
+          />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-3 font-mono text-[11px]">
+            <span
+              data-i18n
+              data-es={project.year.es}
+              data-en={project.year.en}
+              class="text-slate-400"
+            >{project.year[lang]}</span>
+            <span
+              data-i18n
+              data-es={project.status.es}
+              data-en={project.status.en}
+              class:list={[
+                "shrink-0 w-[7.5rem] text-center rounded border px-2 py-0.5",
+                statusClasses[project.statusTone],
+              ]}
+            >{project.status[lang]}</span>
+          </div>
+          <p
+            data-i18n
+            data-es={project.category.es}
+            data-en={project.category.en}
+            class="mt-5 font-mono text-xs text-amber"
+          >{project.category[lang]}</p>
+          <p class="mt-2 font-mono text-[11px] text-slate-500">
+            <a
+              href={`${homeHref}#${project.contextSection}`}
+              data-href-es={`/#${project.contextSection}`}
+              data-href-en={`/en/#${project.contextSection}`}
+              data-i18n
+              data-es={`${copy.projectDetail.originPrefix.es} ${project.origin.es}`}
+              data-en={`${copy.projectDetail.originPrefix.en} ${project.origin.en}`}
+              class="hover:text-amber transition-colors"
+            >{`${copy.projectDetail.originPrefix[lang]} ${project.origin[lang]}`}</a>
+          </p>
+          <h1
+            data-i18n
+            data-es={project.name.es}
+            data-en={project.name.en}
+            class="mt-3 font-display text-3xl font-bold leading-tight text-slate-100 sm:text-5xl sm:min-h-[6.5rem]"
+          >{project.name[lang]}</h1>
+          <p
+            data-i18n
+            data-es={project.summary.es}
+            data-en={project.summary.en}
+            class="mt-6 text-base leading-relaxed text-slate-400 sm:text-lg sm:min-h-[5.25rem]"
+          >{project.summary[lang]}</p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            {project.demo && project.demoLabel && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener"
+                class:list={[
+                  "inline-flex items-center justify-center gap-2 rounded-md border border-amber/60 bg-amber/10 py-2.5 text-sm font-medium text-amber transition-colors hover:bg-amber hover:text-slate-950",
+                  project.slug === "vincula-up" ? "w-[7.5rem]" : "w-[6.75rem]",
+                ]}
+              >
+                <ExternalLink size={16} class="shrink-0" />
+                <span
+                  data-i18n
+                  data-es={project.demoLabel.es}
+                  data-en={project.demoLabel.en}
+                >{project.demoLabel[lang]}</span>
+              </a>
+            )}
+            {project.code && (
+              <a
+                href={project.code}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex w-[6.75rem] items-center justify-center gap-2 rounded-md border border-slate-600 bg-surface2 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-slate-400 hover:text-white"
+              >
+                <Github size={16} class="shrink-0" />
+                <span
+                  data-i18n
+                  data-es={copy.projectsSection.code.es}
+                  data-en={copy.projectsSection.code.en}
+                >{copy.projectsSection.code[lang]}</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-16 grid gap-6 md:grid-cols-2">
+        <article class="rounded-lg border border-line bg-surface p-6 sm:p-7 flex flex-col">
+          <p
+            data-i18n
+            data-es={copy.projectDetail.challengeEyebrow.es}
+            data-en={copy.projectDetail.challengeEyebrow.en}
+            class="mb-3 font-mono text-xs text-amber"
+          >{copy.projectDetail.challengeEyebrow[lang]}</p>
+          <h2
+            data-i18n
+            data-es={copy.projectDetail.challengeHeading.es}
+            data-en={copy.projectDetail.challengeHeading.en}
+            class="font-display text-xl font-semibold text-slate-100"
+          >{copy.projectDetail.challengeHeading[lang]}</h2>
+          <p
+            data-i18n
+            data-es={project.challenge.es}
+            data-en={project.challenge.en}
+            class="mt-4 leading-relaxed text-slate-400 md:min-h-[6.5rem]"
+          >{project.challenge[lang]}</p>
+        </article>
+        <article class="rounded-lg border border-line bg-surface p-6 sm:p-7 flex flex-col">
+          <p
+            data-i18n
+            data-es={copy.projectDetail.solutionEyebrow.es}
+            data-en={copy.projectDetail.solutionEyebrow.en}
+            class="mb-3 font-mono text-xs text-amber"
+          >{copy.projectDetail.solutionEyebrow[lang]}</p>
+          <h2
+            data-i18n
+            data-es={copy.projectDetail.solutionHeading.es}
+            data-en={copy.projectDetail.solutionHeading.en}
+            class="font-display text-xl font-semibold text-slate-100"
+          >{copy.projectDetail.solutionHeading[lang]}</h2>
+          <p
+            data-i18n
+            data-es={project.solution.es}
+            data-en={project.solution.en}
+            class="mt-4 leading-relaxed text-slate-400 md:min-h-[6.5rem]"
+          >{project.solution[lang]}</p>
+        </article>
+      </section>
+
+      <section class="mt-16 grid gap-12 lg:grid-cols-[1fr_0.45fr]">
+        <div>
+          <p
+            data-i18n
+            data-es={copy.projectDetail.featuresEyebrow.es}
+            data-en={copy.projectDetail.featuresEyebrow.en}
+            class="mb-3 font-mono text-xs text-amber"
+          >{copy.projectDetail.featuresEyebrow[lang]}</p>
+          <h2
+            data-i18n
+            data-es={copy.projectDetail.featuresHeading.es}
+            data-en={copy.projectDetail.featuresHeading.en}
+            class="font-display text-2xl font-bold text-slate-100"
+          >{copy.projectDetail.featuresHeading[lang]}</h2>
+          <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+            {project.features[lang].map((feature, index) => (
+              <li class="flex min-h-[3.5rem] items-center gap-3 rounded-md border border-line bg-surface p-4 text-sm text-slate-300">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-amber"></span>
+                <span
+                  data-i18n
+                  data-es={project.features.es[index]}
+                  data-en={project.features.en[index]}
+                >{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <aside>
+          <p
+            data-i18n
+            data-es={copy.projectDetail.techEyebrow.es}
+            data-en={copy.projectDetail.techEyebrow.en}
+            class="mb-3 font-mono text-xs text-amber"
+          >{copy.projectDetail.techEyebrow[lang]}</p>
+          <h2
+            data-i18n
+            data-es={copy.projectDetail.techHeading.es}
+            data-en={copy.projectDetail.techHeading.en}
+            class="font-display text-xl font-semibold text-slate-100"
+          >{copy.projectDetail.techHeading[lang]}</h2>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {project.technologies.map((technology) => {
+              const tip = getProjectChipTooltip(technology, project.slug);
+              return (
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  data-tooltip-header-es={tip.header.es}
+                  data-tooltip-header-en={tip.header.en}
+                  data-tooltip-projects={JSON.stringify(tip.projects)}
+                  aria-label={`${technology}. ${tip.aria[lang]}`}
+                  data-aria-es={`${technology}. ${tip.aria.es}`}
+                  data-aria-en={`${technology}. ${tip.aria.en}`}
+                  class="tech-chip relative cursor-pointer rounded border border-line bg-surface2 px-2.5 py-1 font-mono text-xs text-slate-300 transition-colors hover:border-amber/70 hover:text-amber"
+                >{technology}</button>
+              );
+            })}
+          </div>
+        </aside>
+      </section>
+
+      <section class="mt-16 border-t border-line/60 pt-10 grid gap-4 sm:grid-cols-2">
+        <a
+          href={lang === "en" ? `/en/proyectos/${prevProject.slug}/` : `/proyectos/${prevProject.slug}/`}
+          data-href-es={`/proyectos/${prevProject.slug}/`}
+          data-href-en={`/en/proyectos/${prevProject.slug}/`}
+          class="group flex items-center justify-between gap-4 rounded-lg border border-line bg-surface p-5 min-h-[5.75rem] transition-colors hover:border-amber/60"
+        >
+          <span class="text-xl text-slate-500 transition-transform group-hover:-translate-x-1">←</span>
+          <div class="text-right">
+            <p
+              data-i18n
+              data-es={copy.projectDetail.previousProject.es}
+              data-en={copy.projectDetail.previousProject.en}
+              class="font-mono text-xs text-slate-500 text-right"
+            >{copy.projectDetail.previousProject[lang]}</p>
+            <p
+              data-i18n
+              data-es={prevProject.name.es}
+              data-en={prevProject.name.en}
+              class="mt-2 font-display text-base sm:text-lg font-semibold text-slate-100 group-hover:text-amber text-right"
+            >{prevProject.name[lang]}</p>
+          </div>
+        </a>
+
+        <a
+          href={lang === "en" ? `/en/proyectos/${nextProject.slug}/` : `/proyectos/${nextProject.slug}/`}
+          data-href-es={`/proyectos/${nextProject.slug}/`}
+          data-href-en={`/en/proyectos/${nextProject.slug}/`}
+          class="group flex items-center justify-between gap-4 rounded-lg border border-line bg-surface p-5 min-h-[5.75rem] transition-colors hover:border-amber/60"
+        >
+          <div>
+            <p
+              data-i18n
+              data-es={copy.projectDetail.nextProject.es}
+              data-en={copy.projectDetail.nextProject.en}
+              class="font-mono text-xs text-slate-500"
+            >{copy.projectDetail.nextProject[lang]}</p>
+            <p
+              data-i18n
+              data-es={nextProject.name.es}
+              data-en={nextProject.name.en}
+              class="mt-2 font-display text-base sm:text-lg font-semibold text-slate-100 group-hover:text-amber"
+            >{nextProject.name[lang]}</p>
+          </div>
+          <span class="text-xl text-slate-500 transition-transform group-hover:translate-x-1">→</span>
+        </a>
+      </section>
+    </main>
+
+    <TechTooltip lang={lang} />
+
+    <Footer lang={lang} />
+
+    <script>
+      import { setupLanguageSwitcher } from "../i18n/client";
+
+      const backLink = document.getElementById("back-to-projects") as HTMLAnchorElement | null;
+      function syncBackFilterLink() {
+        if (!backLink) return;
+        let savedFilter = "todos";
+        try {
+          savedFilter = window.sessionStorage.getItem("portfolio-project-filter") || "todos";
+        } catch {
+          savedFilter = "todos";
+        }
+        const query = savedFilter !== "todos" ? `?categoria=${encodeURIComponent(savedFilter)}` : "";
+        backLink.setAttribute("data-href-es", `/${query}#proyectos`);
+        backLink.setAttribute("data-href-en", `/en/${query}#proyectos`);
+        const currentLang = document.documentElement.lang === "en" ? "en" : "es";
+        backLink.href = currentLang === "en" ? `/en/${query}#proyectos` : `/${query}#proyectos`;
+      }
+
+      syncBackFilterLink();
+      setupLanguageSwitcher();
+      window.addEventListener("portfolio:languagechange", syncBackFilterLink);
+    </script>
+  </body>
+</html>

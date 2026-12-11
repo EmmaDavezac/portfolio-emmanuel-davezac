@@ -1,0 +1,1095 @@
+---
+import "../styles/global.css";
+import {
+  Github,
+  Linkedin,
+  FileDown,
+  Server,
+  Code2,
+  Shield,
+  Database,
+  Terminal,
+  Cpu,
+} from "lucide-astro";
+import Navbar from "./Navbar.astro";
+import Footer from "./Footer.astro";
+import TechTooltip from "./TechTooltip.astro";
+import ProjectCarousel from "./ProjectCarousel.astro";
+import { projects, type Lang } from "../data/projects";
+import { portfolioCopy } from "../i18n/portfolio";
+import {
+  getProjectChipTooltip,
+  getSkillChipTooltip,
+  getExperienceTagTooltip,
+} from "../i18n/tooltips";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "es" } = Astro.props;
+const copy = portfolioCopy;
+const canonicalUrl =
+  lang === "en"
+    ? "https://portfolio-emmanuel-davezac.vercel.app/en/"
+    : "https://portfolio-emmanuel-davezac.vercel.app/";
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Emmanuel Davezac",
+  jobTitle: copy.meta.jobTitle[lang],
+  url: canonicalUrl,
+  sameAs: [
+    "https://github.com/EmmaDavezac",
+    "https://linkedin.com/in/emmanueldavezac",
+  ],
+  knowsAbout:
+    lang === "en"
+      ? [
+          "React",
+          "Python",
+          "Java",
+          "Spring Boot",
+          "Django",
+          ".NET",
+          "PostgreSQL",
+          "Docker",
+          "Cybersecurity",
+        ]
+      : [
+          "React",
+          "Python",
+          "Java",
+          "Spring Boot",
+          "Django",
+          ".NET",
+          "PostgreSQL",
+          "Docker",
+          "Seguridad informática",
+        ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Concepción del Uruguay",
+    addressRegion: "Entre Ríos",
+    addressCountry: "AR",
+  },
+};
+
+const statusClasses = {
+  emerald: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
+  amber: "border-amber/40 bg-amber/10 text-amber",
+  cyan: "border-cyan-500/40 bg-cyan-500/10 text-cyan-300",
+};
+
+const projectBySlug = new Map(projects.map((project) => [project.slug, project]));
+
+const demoButtonClass =
+  "border-amber/60 bg-amber/10 text-amber hover:bg-amber hover:text-slate-950";
+
+const skillIcons = {
+  backend: Server,
+  frontend: Code2,
+  security: Shield,
+  database: Database,
+  devops: Terminal,
+  data: Cpu,
+};
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta Tags -->
+    <title>{copy.meta.title[lang]}</title>
+    <meta name="description" content={copy.meta.description[lang]} />
+    <meta name="keywords" content={copy.meta.keywords[lang]} />
+    <meta name="author" content="Emmanuel Davezac" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0F172A" />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
+
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={copy.meta.title[lang]} />
+    <meta property="og:description" content={copy.meta.ogDescription[lang]} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta
+      property="og:image"
+      content="https://portfolio-emmanuel-davezac.vercel.app/og-cover.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={copy.meta.ogImageAlt[lang]} />
+    <meta property="og:site_name" content={copy.meta.ogSiteName[lang]} />
+    <meta property="og:locale" content={copy.meta.ogLocale[lang]} />
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={copy.meta.title[lang]} />
+    <meta name="twitter:description" content={copy.meta.twitterDescription[lang]} />
+    <meta
+      name="twitter:image"
+      content="https://portfolio-emmanuel-davezac.vercel.app/og-cover.png"
+    />
+    <meta name="twitter:image:alt" content={copy.meta.ogImageAlt[lang]} />
+
+    <!-- Additional Meta Tags -->
+    <meta name="language" content={copy.meta.languageName[lang]} />
+    <meta name="revisit-after" content="7 days" />
+    <meta name="creator" content="Emmanuel Davezac" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es" href="https://portfolio-emmanuel-davezac.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://portfolio-emmanuel-davezac.vercel.app/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://portfolio-emmanuel-davezac.vercel.app/" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  </head>
+
+  <body
+    class="font-sans text-slate-300 antialiased"
+    data-page-title-es={copy.meta.title.es}
+    data-page-title-en={copy.meta.title.en}
+    data-page-desc-es={copy.meta.description.es}
+    data-page-desc-en={copy.meta.description.en}
+  >
+    <!-- NAV -->
+    <Navbar lang={lang} isHome={true} />
+
+    <main id="main-content" tabindex="-1">
+      <!-- HERO -->
+      <section
+        id="top"
+        class="max-w-7xl xl:max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 pt-36 sm:pt-44 pb-20"
+      >
+        <div
+          class="flex flex-col-reverse md:flex-row items-center md:items-start justify-between gap-10 md:gap-16"
+        >
+          <!-- Texto -->
+          <div class="flex-1 text-center md:text-left">
+            <p
+              class="prompt font-mono text-sm text-slate-500 mb-4 inline-block md:block"
+            >
+              whoami<span class="cursor">_</span>
+            </p>
+            <h1
+              class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl text-slate-100 leading-[1.1] tracking-tight"
+            >
+              Emmanuel<br />
+              <span class="text-amber">Davezac</span>
+            </h1>
+            <p
+              data-i18n
+              data-es={copy.hero.role.es}
+              data-en={copy.hero.role.en}
+              class="mt-5 font-mono text-sm sm:text-base lg:text-lg text-slate-400 max-w-2xl"
+            >
+              {copy.hero.role[lang]}
+            </p>
+            <p
+              data-i18n
+              data-es={copy.hero.bio.es}
+              data-en={copy.hero.bio.en}
+              class="mt-6 text-slate-400 max-w-2xl text-base sm:text-lg leading-relaxed md:min-h-[5.5rem]"
+            >
+              {copy.hero.bio[lang]}
+            </p>
+
+            <div
+              class="mt-9 flex flex-wrap items-center justify-center md:justify-start gap-3"
+            >
+              <a
+                href={lang === "en" ? "/cv-en.pdf" : "/cv.pdf"}
+                data-href-es="/cv.pdf"
+                data-href-en="/cv-en.pdf"
+                download={lang === "en" ? "Resume-Emmanuel-Davezac.pdf" : "CV-Emmanuel-Davezac.pdf"}
+                data-download-es="CV-Emmanuel-Davezac.pdf"
+                data-download-en="Resume-Emmanuel-Davezac.pdf"
+                class="glow inline-flex w-[10.75rem] items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-amber text-slate-950 text-sm font-semibold hover:bg-amber/90 transition-all"
+              >
+                <FileDown size={16} class="shrink-0" />
+                <span data-i18n data-es={copy.hero.downloadCv.es} data-en={copy.hero.downloadCv.en}>{copy.hero.downloadCv[lang]}</span>
+              </a>
+              <a
+                href="https://github.com/EmmaDavezac"
+                target="_blank"
+                rel="noopener"
+                class="glow inline-flex w-[7.5rem] items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-surface2 border border-line text-slate-200 text-sm font-medium hover:border-slate-400 transition-colors"
+              >
+                <Github size={16} class="shrink-0" />
+                GitHub
+              </a>
+              <a
+                href="https://linkedin.com/in/emmanueldavezac"
+                target="_blank"
+                rel="noopener"
+                class="glow inline-flex w-[7.5rem] items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-surface2 border border-line text-slate-200 text-sm font-medium hover:border-slate-400 transition-colors"
+              >
+                <Linkedin size={16} class="shrink-0" />
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <!-- Foto de Perfil con Glow -->
+          <div class="relative shrink-0 group">
+            <!-- Glow ambiental -->
+            <div
+              class="absolute -inset-2 bg-gradient-to-br from-amber/25 via-amber/10 to-transparent rounded-3xl blur-xl opacity-70 group-hover:opacity-100 transition duration-500"
+            >
+            </div>
+
+            <!-- Marco de foto -->
+            <div
+              class="relative w-44 h-44 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-2xl overflow-hidden border border-line group-hover:border-amber/60 bg-surface2 shadow-2xl transition-all duration-300"
+            >
+              <img
+                src="/profile.webp"
+                alt="Emmanuel Davezac"
+                data-fallback-src="/profile-placeholder.svg"
+                width="640"
+                height="640"
+                decoding="async"
+                fetchpriority="high"
+                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROYECTOS -->
+      <section
+        id="proyectos"
+        class="max-w-7xl xl:max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 border-t border-line/60"
+      >
+        <div class="mb-12">
+          <p
+            data-i18n
+            data-es={copy.projectsSection.eyebrow.es}
+            data-en={copy.projectsSection.eyebrow.en}
+            class="font-mono text-xs text-amber mb-2"
+          >{copy.projectsSection.eyebrow[lang]}</p>
+          <h2
+            data-i18n
+            data-es={copy.projectsSection.heading.es}
+            data-en={copy.projectsSection.heading.en}
+            class="font-display font-bold text-2xl sm:text-3xl text-slate-100"
+          >
+            {copy.projectsSection.heading[lang]}
+          </h2>
+        </div>
+
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div
+            class="flex flex-wrap items-center gap-2"
+            aria-label={copy.projectsSection.filtersAria[lang]}
+            data-aria-es={copy.projectsSection.filtersAria.es}
+            data-aria-en={copy.projectsSection.filtersAria.en}
+          >
+            {copy.projectsSection.filters.map((filter, index) => (
+              <button
+                type="button"
+                data-project-filter={filter.key}
+                data-width-class={filter.widthClass}
+                aria-pressed={index === 0 ? "true" : "false"}
+                data-i18n
+                data-es={filter.label.es}
+                data-en={filter.label.en}
+                class:list={[
+                  "project-filter rounded-md border py-1.5 font-mono text-xs text-center transition-colors",
+                  filter.widthClass,
+                  index === 0
+                    ? "border-amber bg-amber/10 text-amber"
+                    : "border-line bg-surface2 text-slate-300 hover:border-amber/60 hover:text-amber",
+                ]}
+              >
+                {filter.label[lang]}
+              </button>
+            ))}
+          </div>
+          <p
+            id="project-count"
+            data-total={projects.length}
+            data-prefix-es={copy.projectsSection.showingPrefix.es}
+            data-prefix-en={copy.projectsSection.showingPrefix.en}
+            data-of-es={copy.projectsSection.showingOf.es}
+            data-of-en={copy.projectsSection.showingOf.en}
+            data-plural-es={copy.projectsSection.showingProjects.es}
+            data-plural-en={copy.projectsSection.showingProjects.en}
+            data-singular-es={copy.projectsSection.showingProject.es}
+            data-singular-en={copy.projectsSection.showingProject.en}
+            class="font-mono text-xs text-slate-400 min-w-[12.5rem] sm:text-right"
+            aria-live="polite"
+          >
+            {`${copy.projectsSection.showingPrefix[lang]} ${projects.length} ${copy.projectsSection.showingOf[lang]} ${projects.length} ${copy.projectsSection.showingProjects[lang]}`}
+          </p>
+        </div>
+
+        <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {projects.map((project) => {
+            const detailEsHref = `/proyectos/${project.slug}/`;
+            const detailEnHref = `/en/proyectos/${project.slug}/`;
+            const detailHref = lang === "en" ? detailEnHref : detailEsHref;
+
+            return (
+              <article
+                data-category={project.categories.join(" ")}
+                data-status={project.status.es.toLowerCase()}
+                class:list={[
+                  "project-card glow group relative rounded-xl border border-line bg-surface p-6 sm:p-7 flex flex-col",
+                  project.featured
+                    ? "project-card-featured md:col-span-2 lg:col-span-3 lg:flex-row gap-6 lg:gap-8 items-start"
+                    : "justify-between h-full",
+                ]}
+              >
+                {project.featured ? (
+                  <>
+                    <div class="w-full lg:w-1/2 shrink-0 overflow-hidden rounded-lg border border-line bg-surface2">
+                      <ProjectCarousel
+                        projectName={project.carouselName}
+                        totalImages={project.images.length}
+                        alt={project.name.es}
+                        altEn={project.name.en}
+                        lang={lang}
+                        priority={true}
+                      />
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between h-full w-full">
+                      <div>
+                        <div class="project-card-header flex flex-wrap sm:flex-nowrap items-start justify-between gap-4 mb-3">
+                          <div class="w-full">
+                            <div class="flex items-center justify-between gap-3 font-mono text-[11px]">
+                              <span
+                                data-i18n
+                                data-es={project.year.es}
+                                data-en={project.year.en}
+                                class="text-slate-400"
+                              >{project.year[lang]}</span>
+                              <span
+                                data-i18n
+                                data-es={project.status.es}
+                                data-en={project.status.en}
+                                class:list={[
+                                  "shrink-0 w-[7.5rem] text-center rounded border px-2 py-0.5",
+                                  statusClasses[project.statusTone],
+                                ]}
+                              >{project.status[lang]}</span>
+                            </div>
+                            <h3
+                              data-i18n
+                              data-es={project.name.es}
+                              data-en={project.name.en}
+                              class="mt-3 font-display font-semibold text-lg sm:text-xl text-slate-100"
+                            >
+                              {project.name[lang]}
+                            </h3>
+                            <p class="project-origin mt-2 font-mono text-[10px] text-slate-500">
+                              <a
+                                href={`#${project.contextSection}`}
+                                data-i18n
+                                data-es={project.origin.es}
+                                data-en={project.origin.en}
+                                class="hover:text-amber transition-colors"
+                              >
+                                {project.origin[lang]}
+                              </a>
+                            </p>
+                          </div>
+                        </div>
+                        <p
+                          data-i18n
+                          data-es={project.cardDescription.es}
+                          data-en={project.cardDescription.en}
+                          class="project-card-description text-slate-400 leading-relaxed mb-5 text-sm text-justify"
+                        >
+                          {project.cardDescription[lang]}
+                        </p>
+                        <div class="project-card-tags flex flex-wrap gap-2 mb-6">
+                          {project.technologies.map((tech) => {
+                            const tip = getProjectChipTooltip(tech, project.slug);
+                            return (
+                              <button
+                                type="button"
+                                aria-expanded="false"
+                                data-tooltip-header-es={tip.header.es}
+                                data-tooltip-header-en={tip.header.en}
+                                data-tooltip-projects={JSON.stringify(tip.projects)}
+                                aria-label={`${tech}. ${tip.aria[lang]}`}
+                                data-aria-es={`${tech}. ${tip.aria.es}`}
+                                data-aria-en={`${tech}. ${tip.aria.en}`}
+                                class="tech-chip relative cursor-pointer font-mono text-xs px-2.5 py-1 rounded bg-surface2 border border-line text-slate-300 transition-colors hover:border-amber/70 hover:text-amber"
+                              >{tech}</button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      <div class="flex flex-wrap gap-3 mt-auto pt-2">
+                        {project.demo && project.demoLabel && (
+                          <a
+                            href={project.demo}
+                            target="_blank"
+                            rel="noopener"
+                            data-i18n
+                            data-es={project.demoLabel.es}
+                            data-en={project.demoLabel.en}
+                            class:list={[
+                              "inline-flex items-center justify-center rounded-md border py-2 text-sm font-medium transition-colors",
+                              project.slug === "vincula-up" ? "sm:w-[6rem]" : "sm:w-[5.25rem]",
+                              demoButtonClass,
+                            ]}
+                          >
+                            {project.demoLabel[lang]}
+                          </a>
+                        )}
+                        {project.code && (
+                          <a
+                            href={project.code}
+                            target="_blank"
+                            rel="noopener"
+                            data-i18n
+                            data-es={copy.projectsSection.code.es}
+                            data-en={copy.projectsSection.code.en}
+                            class="inline-flex sm:w-[5.75rem] items-center justify-center rounded-md border border-slate-600 bg-surface2 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-slate-400 hover:text-white"
+                          >
+                            {copy.projectsSection.code[lang]}
+                          </a>
+                        )}
+                        <a
+                          href={detailHref}
+                          data-href-es={detailEsHref}
+                          data-href-en={detailEnHref}
+                          data-i18n
+                          data-es={copy.projectsSection.details.es}
+                          data-en={copy.projectsSection.details.en}
+                          class="project-detail-link inline-flex sm:w-[6rem] items-center justify-center rounded-md border border-slate-600 bg-surface2 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-amber hover:text-amber"
+                        >
+                          {copy.projectsSection.details[lang]}
+                        </a>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div>
+                      <div class="mb-5 overflow-hidden rounded-lg border border-line bg-surface2">
+                        <ProjectCarousel
+                          projectName={project.carouselName}
+                          totalImages={project.images.length}
+                          alt={project.name.es}
+                          altEn={project.name.en}
+                          lang={lang}
+                        />
+                      </div>
+                      <div class="project-card-header mb-3 flex flex-col justify-start">
+                        <div class="flex items-center justify-between gap-3 font-mono text-[11px]">
+                          <span
+                            data-i18n
+                            data-es={project.year.es}
+                            data-en={project.year.en}
+                            class="text-slate-400"
+                          >{project.year[lang]}</span>
+                          <span
+                            data-i18n
+                            data-es={project.status.es}
+                            data-en={project.status.en}
+                            class:list={[
+                              "shrink-0 w-[7.5rem] text-center rounded border px-2 py-0.5",
+                              statusClasses[project.statusTone],
+                            ]}
+                          >{project.status[lang]}</span>
+                        </div>
+                        <h3
+                          data-i18n
+                          data-es={project.name.es}
+                          data-en={project.name.en}
+                          class="mt-3 font-display font-semibold text-lg sm:text-xl text-slate-100"
+                        >
+                          {project.name[lang]}
+                        </h3>
+                        <p class="project-origin mt-2 font-mono text-[10px] text-slate-500">
+                          <a
+                            href={`#${project.contextSection}`}
+                            data-i18n
+                            data-es={project.origin.es}
+                            data-en={project.origin.en}
+                            class="hover:text-amber transition-colors"
+                          >
+                            {project.origin[lang]}
+                          </a>
+                        </p>
+                      </div>
+                      <p
+                        data-i18n
+                        data-es={project.cardDescription.es}
+                        data-en={project.cardDescription.en}
+                        class="project-card-description text-slate-400 leading-relaxed mb-5 text-sm text-justify"
+                      >
+                        {project.cardDescription[lang]}
+                      </p>
+                      <div class="project-card-tags flex flex-wrap gap-2 mb-6">
+                        {project.technologies.map((tech) => {
+                          const tip = getProjectChipTooltip(tech, project.slug);
+                          return (
+                            <button
+                              type="button"
+                              aria-expanded="false"
+                              data-tooltip-header-es={tip.header.es}
+                              data-tooltip-header-en={tip.header.en}
+                              data-tooltip-projects={JSON.stringify(tip.projects)}
+                              aria-label={`${tech}. ${tip.aria[lang]}`}
+                              data-aria-es={`${tech}. ${tip.aria.es}`}
+                              data-aria-en={`${tech}. ${tip.aria.en}`}
+                              class="tech-chip relative cursor-pointer font-mono text-xs px-2.5 py-1 rounded bg-surface2 border border-line text-slate-300 transition-colors hover:border-amber/70 hover:text-amber"
+                            >{tech}</button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3 mt-auto pt-2">
+                      {project.demo && project.demoLabel && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener"
+                          data-i18n
+                          data-es={project.demoLabel.es}
+                          data-en={project.demoLabel.en}
+                          class:list={[
+                            "inline-flex items-center justify-center rounded-md border py-2 text-sm font-medium transition-colors",
+                            project.slug === "vincula-up" ? "sm:w-[6rem]" : "sm:w-[5.25rem]",
+                            demoButtonClass,
+                          ]}
+                        >
+                          {project.demoLabel[lang]}
+                        </a>
+                      )}
+                      {project.code && (
+                        <a
+                          href={project.code}
+                          target="_blank"
+                          rel="noopener"
+                          data-i18n
+                          data-es={copy.projectsSection.code.es}
+                          data-en={copy.projectsSection.code.en}
+                          class="inline-flex sm:w-[5.75rem] items-center justify-center rounded-md border border-slate-600 bg-surface2 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-slate-400 hover:text-white"
+                        >
+                          {copy.projectsSection.code[lang]}
+                        </a>
+                      )}
+                      <a
+                        href={detailHref}
+                        data-href-es={detailEsHref}
+                        data-href-en={detailEnHref}
+                        data-i18n
+                        data-es={copy.projectsSection.details.es}
+                        data-en={copy.projectsSection.details.en}
+                        class="project-detail-link inline-flex sm:w-[6rem] items-center justify-center rounded-md border border-slate-600 bg-surface2 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-amber hover:text-amber"
+                      >
+                        {copy.projectsSection.details[lang]}
+                      </a>
+                    </div>
+                  </>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- EXPERIENCIA -->
+      <section
+        id="experiencia"
+        class="max-w-7xl xl:max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 border-t border-line/60"
+      >
+        <div class="mb-12">
+          <p
+            data-i18n
+            data-es={copy.experienceSection.eyebrow.es}
+            data-en={copy.experienceSection.eyebrow.en}
+            class="font-mono text-xs text-amber mb-2"
+          >{copy.experienceSection.eyebrow[lang]}</p>
+          <h2
+            data-i18n
+            data-es={copy.experienceSection.heading.es}
+            data-en={copy.experienceSection.heading.en}
+            class="font-display font-bold text-2xl sm:text-3xl text-slate-100"
+          >
+            {copy.experienceSection.heading[lang]}
+          </h2>
+        </div>
+
+        <div
+          class="relative border-l border-line/80 ml-3 sm:ml-4 pl-6 sm:pl-8 space-y-10"
+        >
+          {copy.experienceSection.items.map((item) => (
+            <div class="relative group">
+              <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-bg bg-amber ring-4 ring-surface"></div>
+
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                <h3
+                  data-i18n
+                  data-es={item.role.es}
+                  data-en={item.role.en}
+                  class="font-display font-semibold text-lg sm:text-xl text-slate-100 group-hover:text-amber transition-colors"
+                >
+                  {item.role[lang]}
+                </h3>
+                <span
+                  data-i18n
+                  data-es={item.period.es}
+                  data-en={item.period.en}
+                  class="font-mono text-xs text-amber bg-amber/10 border border-amber/20 px-2 py-0.5 rounded"
+                >
+                  {item.period[lang]}
+                </span>
+              </div>
+              <p
+                data-i18n
+                data-es={item.place.es}
+                data-en={item.place.en}
+                class="font-mono text-xs text-slate-400 mb-3"
+              >
+                {item.place[lang]}
+              </p>
+              <p
+                data-i18n
+                data-es={item.description.es}
+                data-en={item.description.en}
+                class="text-slate-400 text-sm leading-relaxed mb-4 md:min-h-[4.25rem]"
+              >
+                {item.description[lang]}
+              </p>
+              <div class="flex flex-wrap gap-2">
+                {item.tags.map((tag) => {
+                  const tip = getExperienceTagTooltip(tag);
+                  return (
+                    <button
+                      type="button"
+                      aria-expanded="false"
+                      data-tooltip-header-es={tip.header.es}
+                      data-tooltip-header-en={tip.header.en}
+                      data-tooltip-projects={JSON.stringify(tip.projects)}
+                      aria-label={`${tag}. ${tip.aria[lang]}`}
+                      data-aria-es={`${tag}. ${tip.aria.es}`}
+                      data-aria-en={`${tag}. ${tip.aria.en}`}
+                      class="tech-chip relative cursor-pointer font-mono text-[11px] px-2.5 py-0.5 rounded bg-surface2 border border-line text-slate-300 transition-colors hover:border-amber/70 hover:text-amber"
+                    >
+                      {tag}
+                    </button>
+                  );
+                })}
+              </div>
+              {item.relatedProjects.length > 0 && (
+                <div class="mt-3 flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                  <span
+                    data-i18n
+                    data-es={copy.experienceSection.relatedProjectLabel.es}
+                    data-en={copy.experienceSection.relatedProjectLabel.en}
+                    class="text-slate-500"
+                  >{copy.experienceSection.relatedProjectLabel[lang]}</span>
+                  {item.relatedProjects.map((slug) => {
+                    const related = projectBySlug.get(slug);
+                    if (!related) return null;
+                    return (
+                      <a
+                        href={lang === "en" ? `/en/proyectos/${slug}/` : `/proyectos/${slug}/`}
+                        data-href-es={`/proyectos/${slug}/`}
+                        data-href-en={`/en/proyectos/${slug}/`}
+                        class="inline-flex items-center rounded border border-amber/35 bg-amber/10 px-2.5 py-0.5 text-amber transition-colors hover:bg-amber hover:text-slate-950"
+                      >
+                        <span
+                          data-i18n
+                          data-es={related.shortName.es}
+                          data-en={related.shortName.en}
+                        >{related.shortName[lang]}</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section
+        id="skills"
+        class="max-w-7xl xl:max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 border-t border-line/60"
+      >
+        <div class="mb-12">
+          <p
+            data-i18n
+            data-es={copy.skillsSection.eyebrow.es}
+            data-en={copy.skillsSection.eyebrow.en}
+            class="font-mono text-xs text-amber mb-2"
+          >{copy.skillsSection.eyebrow[lang]}</p>
+          <h2
+            data-i18n
+            data-es={copy.skillsSection.heading.es}
+            data-en={copy.skillsSection.heading.en}
+            class="font-display font-bold text-2xl sm:text-3xl text-slate-100"
+          >
+            {copy.skillsSection.heading[lang]}
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {copy.skillsSection.cards.map((card) => {
+            const IconComponent = skillIcons[card.id];
+            return (
+              <div
+                class="glow group rounded-xl border border-line bg-surface p-6 flex flex-col justify-between hover:border-amber/50 transition-all duration-300"
+              >
+                <div class="flex flex-col h-full">
+                  <div class="flex items-center gap-3 mb-4">
+                    <div
+                      class="p-2.5 rounded-lg bg-surface2 border border-line text-amber group-hover:scale-105 transition-transform"
+                    >
+                      <IconComponent size={20} />
+                    </div>
+                    <div class="min-h-[3.75rem] flex flex-col justify-center">
+                      <h3
+                        data-i18n
+                        data-es={card.title.es}
+                        data-en={card.title.en}
+                        class="font-display font-semibold text-lg text-slate-100 group-hover:text-amber transition-colors"
+                      >
+                        {card.title[lang]}
+                      </h3>
+                      <span
+                        data-i18n
+                        data-es={card.subtitle.es}
+                        data-en={card.subtitle.en}
+                        class="font-mono text-[11px] text-slate-400"
+                      >{card.subtitle[lang]}</span>
+                    </div>
+                  </div>
+                  <p
+                    data-i18n
+                    data-es={card.description.es}
+                    data-en={card.description.en}
+                    class="text-xs text-slate-400 leading-relaxed mb-5 min-h-[5.5rem]"
+                  >
+                    {card.description[lang]}
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 mt-auto min-h-[8.5rem] content-start">
+                    {card.chips.map((chip) => {
+                      const tip = getSkillChipTooltip(chip.projectSlugs);
+                      return (
+                        <button
+                          type="button"
+                          aria-expanded="false"
+                          data-i18n
+                          data-es={chip.label.es}
+                          data-en={chip.label.en}
+                          data-tooltip-header-es={tip.header.es}
+                          data-tooltip-header-en={tip.header.en}
+                          data-tooltip-projects={JSON.stringify(tip.projects)}
+                          aria-label={`${chip.label[lang]}. ${tip.aria[lang]}`}
+                          data-aria-es={`${chip.label.es}. ${tip.aria.es}`}
+                          data-aria-en={`${chip.label.en}. ${tip.aria.en}`}
+                          class="tech-chip relative cursor-pointer font-mono text-xs px-2.5 py-1 rounded bg-surface2 border border-line text-slate-300 transition-colors hover:border-amber/70 hover:text-amber"
+                        >{chip.label[lang]}</button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- CONTENEDOR EDUCACIÓN Y CERTIFICACIONES -->
+      <div
+        class="max-w-7xl xl:max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 border-t border-line/60 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start"
+      >
+        <!-- EDUCACIÓN -->
+        <section id="educacion" class="w-full">
+          <div class="mb-8">
+            <p
+              data-i18n
+              data-es={copy.educationSection.eyebrow.es}
+              data-en={copy.educationSection.eyebrow.en}
+              class="font-mono text-xs text-amber mb-2"
+            >{copy.educationSection.eyebrow[lang]}</p>
+            <h2
+              data-i18n
+              data-es={copy.educationSection.heading.es}
+              data-en={copy.educationSection.heading.en}
+              class="font-display font-bold text-2xl sm:text-3xl text-slate-100"
+            >
+              {copy.educationSection.heading[lang]}
+            </h2>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            {copy.educationSection.items.map((item) => (
+              <div class="rounded-xl border border-line bg-surface p-5 min-h-[8.25rem] flex flex-col justify-between">
+                <div>
+                  <p
+                    data-i18n
+                    data-es={item.period.es}
+                    data-en={item.period.en}
+                    class="font-mono text-[11px] text-amber mb-2"
+                  >{item.period[lang]}</p>
+                  <h3
+                    data-i18n
+                    data-es={item.title.es}
+                    data-en={item.title.en}
+                    class="font-semibold text-slate-100 min-h-[2.75rem]"
+                  >
+                    {item.title[lang]}
+                  </h3>
+                </div>
+                <p
+                  data-i18n
+                  data-es={item.detail.es}
+                  data-en={item.detail.en}
+                  class="mt-2 text-slate-400 text-sm"
+                >{item.detail[lang]}</p>
+                {item.relatedProjects.length > 0 && (
+                  <div class="mt-3 pt-3 border-t border-line/50 flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                    <span
+                      data-i18n
+                      data-es={copy.educationSection.relatedLabel.es}
+                      data-en={copy.educationSection.relatedLabel.en}
+                      class="text-slate-500 mr-0.5"
+                    >{copy.educationSection.relatedLabel[lang]}</span>
+                    {item.relatedProjects.map((slug) => {
+                      const related = projectBySlug.get(slug);
+                      if (!related) return null;
+                      return (
+                        <a
+                          href={lang === "en" ? `/en/proyectos/${slug}/` : `/proyectos/${slug}/`}
+                          data-href-es={`/proyectos/${slug}/`}
+                          data-href-en={`/en/proyectos/${slug}/`}
+                          class="inline-flex items-center rounded border border-line bg-surface2 px-2.5 py-0.5 text-slate-300 transition-colors hover:border-amber/60 hover:text-amber"
+                        >
+                          <span
+                            data-i18n
+                            data-es={related.shortName.es}
+                            data-en={related.shortName.en}
+                          >{related.shortName[lang]}</span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- CERTIFICACIONES -->
+        <section id="certificaciones" class="w-full">
+          <div class="mb-8">
+            <p
+              data-i18n
+              data-es={copy.certificationsSection.eyebrow.es}
+              data-en={copy.certificationsSection.eyebrow.en}
+              class="font-mono text-xs text-amber mb-2"
+            >{copy.certificationsSection.eyebrow[lang]}</p>
+            <h2
+              data-i18n
+              data-es={copy.certificationsSection.heading.es}
+              data-en={copy.certificationsSection.heading.en}
+              class="font-display font-bold text-2xl sm:text-3xl text-slate-100"
+            >
+              {copy.certificationsSection.heading[lang]}
+            </h2>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            {copy.certificationsSection.items.map((item) => (
+              <div class="rounded-xl border border-line bg-surface p-5 min-h-[8.25rem] flex flex-col justify-between">
+                <div>
+                  <p
+                    data-i18n
+                    data-es={item.period.es}
+                    data-en={item.period.en}
+                    class="font-mono text-[11px] text-amber mb-2"
+                  >{item.period[lang]}</p>
+                  <h3
+                    data-i18n
+                    data-es={item.title.es}
+                    data-en={item.title.en}
+                    class="font-semibold text-slate-100 min-h-[2.75rem]"
+                  >
+                    {item.title[lang]}
+                  </h3>
+                </div>
+                <p
+                  data-i18n
+                  data-es={item.detail.es}
+                  data-en={item.detail.en}
+                  class="mt-2 text-slate-400 text-sm"
+                >{item.detail[lang]}</p>
+                {item.relatedProjects.length > 0 && (
+                  <div class="mt-3 pt-3 border-t border-line/50 flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                    <span
+                      data-i18n
+                      data-es={copy.certificationsSection.relatedLabel.es}
+                      data-en={copy.certificationsSection.relatedLabel.en}
+                      class="text-slate-500 mr-0.5"
+                    >{copy.certificationsSection.relatedLabel[lang]}</span>
+                    {item.relatedProjects.map((slug) => {
+                      const related = projectBySlug.get(slug);
+                      if (!related) return null;
+                      return (
+                        <a
+                          href={lang === "en" ? `/en/proyectos/${slug}/` : `/proyectos/${slug}/`}
+                          data-href-es={`/proyectos/${slug}/`}
+                          data-href-en={`/en/proyectos/${slug}/`}
+                          class="inline-flex items-center rounded border border-line bg-surface2 px-2.5 py-0.5 text-slate-300 transition-colors hover:border-amber/60 hover:text-amber"
+                        >
+                          <span
+                            data-i18n
+                            data-es={related.shortName.es}
+                            data-en={related.shortName.en}
+                          >{related.shortName[lang]}</span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <TechTooltip lang={lang} />
+
+    <Footer lang={lang} />
+
+    <script>
+      import { setupLanguageSwitcher } from "../i18n/client";
+
+      setupLanguageSwitcher();
+
+      const profileImg = document.querySelector<HTMLImageElement>('img[data-fallback-src="/profile-placeholder.svg"]');
+      if (profileImg) {
+        const applyProfileFallback = () => {
+          if (profileImg.getAttribute("src") !== "/profile-placeholder.svg") {
+            profileImg.setAttribute("src", "/profile-placeholder.svg");
+          }
+        };
+        profileImg.addEventListener("error", applyProfileFallback, { once: true });
+        if (profileImg.complete && profileImg.naturalWidth === 0) {
+          applyProfileFallback();
+        }
+      }
+
+      const FILTER_STORAGE_KEY = "portfolio-project-filter";
+      const validFilters = new Set([
+        "todos",
+        "fullstack",
+        "seguridad",
+        "freelance",
+        "academico",
+        "escritorio",
+      ]);
+
+      const projectFilters = document.querySelectorAll<HTMLButtonElement>("[data-project-filter]");
+      const projectCards = document.querySelectorAll<HTMLElement>("#project-grid > article");
+      const projectCountEl = document.getElementById("project-count");
+      let activeFilter = "todos";
+      let visibleCount = projectCards.length;
+
+      function updateProjectCount() {
+        if (!projectCountEl) return;
+        const currentLang = document.documentElement.lang === "en" ? "en" : "es";
+        const total = Number(projectCountEl.dataset.total || projectCards.length);
+        const prefix = projectCountEl.getAttribute(`data-prefix-${currentLang}`) || "";
+        const ofWord = projectCountEl.getAttribute(`data-of-${currentLang}`) || "";
+        const noun =
+          visibleCount === 1
+            ? projectCountEl.getAttribute(`data-singular-${currentLang}`) || ""
+            : projectCountEl.getAttribute(`data-plural-${currentLang}`) || "";
+        projectCountEl.textContent = `${prefix} ${visibleCount} ${ofWord} ${total} ${noun}`.trim();
+      }
+
+      function syncFilterUrl(filter: string) {
+        const url = new URL(window.location.href);
+        if (filter === "todos") {
+          url.searchParams.delete("categoria");
+        } else {
+          url.searchParams.set("categoria", filter);
+        }
+        window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+        try {
+          window.sessionStorage.setItem(FILTER_STORAGE_KEY, filter);
+        } catch {
+          // Ignore storage errors
+        }
+      }
+
+      function filterProjects(filter: string, persistUrl = true) {
+        activeFilter = validFilters.has(filter) ? filter : "todos";
+        let count = 0;
+
+        projectCards.forEach((card) => {
+          const categories = card.dataset.category?.split(" ") || [];
+          const visible = activeFilter === "todos" || categories.includes(activeFilter);
+          card.classList.toggle("hidden", !visible);
+          if (visible) {
+            count += 1;
+            card.classList.remove("project-card-enter");
+            void card.offsetWidth;
+            card.classList.add("project-card-enter");
+          }
+        });
+
+        visibleCount = count;
+        updateProjectCount();
+
+        projectFilters.forEach((button) => {
+          const active = button.dataset.projectFilter === activeFilter;
+          const widthClass = button.dataset.widthClass || "";
+          button.setAttribute("aria-pressed", String(active));
+          button.className = active
+            ? `project-filter rounded-md border border-amber bg-amber/10 py-1.5 font-mono text-xs text-center text-amber transition-colors ${widthClass}`
+            : `project-filter rounded-md border border-line bg-surface2 py-1.5 font-mono text-xs text-center text-slate-300 transition-colors hover:border-amber/60 hover:text-amber ${widthClass}`;
+        });
+
+        if (persistUrl) {
+          syncFilterUrl(activeFilter);
+        }
+      }
+
+      const initialSearchParam = new URLSearchParams(window.location.search).get("categoria");
+      if (initialSearchParam && validFilters.has(initialSearchParam)) {
+        filterProjects(initialSearchParam, false);
+      } else {
+        try {
+          window.sessionStorage.setItem(FILTER_STORAGE_KEY, "todos");
+        } catch {
+          // Ignore storage errors
+        }
+        updateProjectCount();
+      }
+
+      projectFilters.forEach((button) => {
+        button.addEventListener("click", () => {
+          filterProjects(button.dataset.projectFilter || "todos", true);
+        });
+      });
+
+      window.addEventListener("portfolio:languagechange", () => {
+        updateProjectCount();
+      });
+    </script>
+  </body>
+</html>

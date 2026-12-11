@@ -1,0 +1,131 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { ArrowLeft, FolderGit2 } from "lucide-astro";
+import type { Lang } from "../data/projects";
+
+const lang: Lang = "es";
+
+const copy404 = {
+  title: {
+    es: "404 — Página no encontrada | Emmanuel Davezac",
+    en: "404 — Page not found | Emmanuel Davezac",
+  },
+  description: {
+    es: "La página solicitada no existe o fue movida.",
+    en: "The requested page does not exist or has been moved.",
+  },
+  eyebrow: {
+    es: "Error 404/",
+    en: "Error 404/",
+  },
+  heading: {
+    es: "Página no encontrada",
+    en: "Page not found",
+  },
+  body: {
+    es: "La ruta que estás buscando no existe o fue movida. Puedes volver al inicio o explorar directamente los proyectos publicados.",
+    en: "The route you are looking for does not exist or has been moved. You can return home or browse the published projects directly.",
+  },
+  homeCta: {
+    es: "Volver al inicio",
+    en: "Back to home",
+  },
+  projectsCta: {
+    es: "Ver proyectos",
+    en: "View projects",
+  },
+};
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{copy404.title[lang]}</title>
+    <meta name="description" content={copy404.description[lang]} />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#0F172A" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  </head>
+  <body
+    class="font-sans text-slate-300 antialiased min-h-screen flex flex-col"
+    data-page-title-es={copy404.title.es}
+    data-page-title-en={copy404.title.en}
+    data-page-desc-es={copy404.description.es}
+    data-page-desc-en={copy404.description.en}
+  >
+    <Navbar lang={lang} isHome={false} preserveUrlOnSwitch={true} />
+
+    <main id="main-content" tabindex="-1" class="flex-1 flex items-center justify-center max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 pt-32 pb-20 w-full">
+      <section class="w-full rounded-2xl border border-line bg-surface/90 p-8 sm:p-12 text-center shadow-2xl">
+        <p class="prompt font-mono text-sm text-slate-500 mb-4 inline-block">
+          cat 404.log<span class="cursor">_</span>
+        </p>
+        <p
+          data-i18n
+          data-es={copy404.eyebrow.es}
+          data-en={copy404.eyebrow.en}
+          class="font-mono text-xs text-amber mb-2 text-center"
+        >
+          {copy404.eyebrow[lang]}
+        </p>
+        <h1 class="font-display font-bold text-6xl sm:text-7xl text-slate-100 tracking-tight">
+          4<span class="text-amber">0</span>4
+        </h1>
+        <h2
+          data-i18n
+          data-es={copy404.heading.es}
+          data-en={copy404.heading.en}
+          class="mt-4 font-display font-semibold text-xl sm:text-2xl text-slate-200"
+        >
+          {copy404.heading[lang]}
+        </h2>
+        <p
+          data-i18n
+          data-es={copy404.body.es}
+          data-en={copy404.body.en}
+          class="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl mx-auto text-center min-h-[3.25rem]"
+        >
+          {copy404.body[lang]}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="/"
+            data-href-es="/"
+            data-href-en="/en/"
+            class="glow inline-flex w-[11rem] items-center justify-center gap-2 rounded-md bg-amber px-4 py-2.5 text-sm font-semibold text-slate-950 transition-all hover:bg-amber/90"
+          >
+            <ArrowLeft size={16} class="shrink-0" />
+            <span data-i18n data-es={copy404.homeCta.es} data-en={copy404.homeCta.en}>
+              {copy404.homeCta[lang]}
+            </span>
+          </a>
+          <a
+            href="/#proyectos"
+            data-href-es="/#proyectos"
+            data-href-en="/en/#proyectos"
+            class="glow inline-flex w-[11rem] items-center justify-center gap-2 rounded-md border border-line bg-surface2 px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-amber/60 hover:text-amber"
+          >
+            <FolderGit2 size={16} class="shrink-0" />
+            <span data-i18n data-es={copy404.projectsCta.es} data-en={copy404.projectsCta.en}>
+              {copy404.projectsCta[lang]}
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <Footer lang={lang} />
+
+    <script>
+      import { setupLanguageSwitcher } from "../i18n/client";
+
+      setupLanguageSwitcher();
+    </script>
+  </body>
+</html>

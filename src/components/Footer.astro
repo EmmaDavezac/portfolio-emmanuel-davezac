@@ -1,0 +1,219 @@
+---
+import { Github, Linkedin, Mail, FileDown, Copy, Check, ArrowUp } from "lucide-astro";
+import type { Lang } from "../data/projects";
+import { portfolioCopy } from "../i18n/portfolio";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "es" } = Astro.props;
+const copy = portfolioCopy;
+---
+
+<footer id="contacto" class="border-t border-line/60">
+  <div
+    class="max-w-7xl xl:max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-16 text-center"
+  >
+    <p
+      data-i18n
+      data-es={copy.footer.eyebrow.es}
+      data-en={copy.footer.eyebrow.en}
+      class="font-mono text-xs text-amber mb-3"
+    >{copy.footer.eyebrow[lang]}</p>
+    <h2
+      data-i18n
+      data-es={copy.footer.heading.es}
+      data-en={copy.footer.heading.en}
+      class="font-display font-bold text-2xl sm:text-3xl text-slate-100 mb-4"
+    >
+      {copy.footer.heading[lang]}
+    </h2>
+    <p
+      data-i18n
+      data-es={copy.footer.subtitle.es}
+      data-en={copy.footer.subtitle.en}
+      class="text-slate-400 mb-8 max-w-xl mx-auto"
+    >
+      {copy.footer.subtitle[lang]}
+    </p>
+
+    <div
+      class="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
+    >
+      <a
+        href="mailto:soyemmanueldavezac@gmail.com"
+        class="inline-flex w-full min-w-0 items-center justify-center gap-2 px-4 py-3 text-center rounded-md bg-amber text-bg font-semibold text-xs sm:w-auto sm:text-sm hover:bg-amber/90 transition-colors shadow-lg shadow-amber/10 break-all"
+      >
+        <Mail size={16} />
+        soyemmanueldavezac@gmail.com
+      </a>
+      <button
+        id="copy-email-btn"
+        type="button"
+        data-email="soyemmanueldavezac@gmail.com"
+        class="inline-flex w-full sm:w-[8rem] items-center justify-center gap-2 px-4 py-3 rounded-md bg-surface2 border border-line text-slate-300 hover:text-amber hover:border-amber/60 text-sm font-mono transition-all cursor-pointer"
+        aria-label={copy.footer.copyAria[lang]}
+        data-aria-es={copy.footer.copyAria.es}
+        data-aria-en={copy.footer.copyAria.en}
+        title={copy.footer.copyAria[lang]}
+        data-title-es={copy.footer.copyAria.es}
+        data-title-en={copy.footer.copyAria.en}
+      >
+        <Copy size={16} id="copy-icon" />
+        <Check size={16} id="check-icon" class="hidden text-amber" />
+        <span
+          id="copy-text"
+          data-i18n
+          data-es={copy.footer.copy.es}
+          data-en={copy.footer.copy.en}
+          data-copied-es={copy.footer.copied.es}
+          data-copied-en={copy.footer.copied.en}
+        >{copy.footer.copy[lang]}</span>
+      </button>
+    </div>
+
+    <!-- Feedback visual de copiado -->
+    <p
+      id="copy-feedback"
+      data-i18n
+      data-es={copy.footer.copyFeedback.es}
+      data-en={copy.footer.copyFeedback.en}
+      class="mt-2 text-xs font-mono text-amber transition-opacity duration-200 opacity-0 select-none"
+    >
+      {copy.footer.copyFeedback[lang]}
+    </p>
+
+    <div
+      class="mt-10 flex flex-wrap items-center justify-center gap-6 font-mono text-xs text-slate-400"
+    >
+      <a
+        href="https://github.com/EmmaDavezac"
+        target="_blank"
+        rel="noopener"
+        class="hover:text-amber transition-colors flex items-center gap-1.5"
+      >
+        <Github size={14} />
+        GitHub
+      </a>
+      <span>·</span>
+      <a
+        href="https://linkedin.com/in/emmanueldavezac"
+        target="_blank"
+        rel="noopener"
+        class="hover:text-amber transition-colors flex items-center gap-1.5"
+      >
+        <Linkedin size={14} />
+        LinkedIn
+      </a>
+      <span>·</span>
+      <a
+        href={lang === "en" ? "/cv-en.pdf" : "/cv.pdf"}
+        data-href-es="/cv.pdf"
+        data-href-en="/cv-en.pdf"
+        download={lang === "en" ? "Resume-Emmanuel-Davezac.pdf" : "CV-Emmanuel-Davezac.pdf"}
+        data-download-es="CV-Emmanuel-Davezac.pdf"
+        data-download-en="Resume-Emmanuel-Davezac.pdf"
+        class="hover:text-amber transition-colors flex items-center gap-1.5"
+      >
+        <FileDown size={14} />
+        <span data-i18n data-es={copy.footer.cvLabel.es} data-en={copy.footer.cvLabel.en}>{copy.footer.cvLabel[lang]}</span>
+      </a>
+    </div>
+
+    <p
+      data-i18n
+      data-es={copy.footer.location.es}
+      data-en={copy.footer.location.en}
+      class="mt-10 text-xs text-slate-600"
+    >
+      {copy.footer.location[lang]}
+    </p>
+  </div>
+</footer>
+
+<button
+  id="back-to-top"
+  type="button"
+  aria-label={lang === "en" ? "Back to top" : "Volver arriba"}
+  data-aria-es="Volver arriba"
+  data-aria-en="Back to top"
+  title={lang === "en" ? "Back to top" : "Volver arriba"}
+  data-title-es="Volver arriba"
+  data-title-en="Back to top"
+  class="fixed bottom-5 right-5 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full border border-line/80 bg-surface/90 text-slate-300 shadow-lg backdrop-blur-md transition-all duration-200 hover:border-amber hover:text-amber opacity-0 pointer-events-none translate-y-2 cursor-pointer"
+>
+  <ArrowUp size={17} />
+</button>
+
+<script>
+  const copyBtn = document.getElementById("copy-email-btn");
+  const copyText = document.getElementById("copy-text");
+  const copyIcon = document.getElementById("copy-icon");
+  const checkIcon = document.getElementById("check-icon");
+  const feedback = document.getElementById("copy-feedback");
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const email =
+        copyBtn.getAttribute("data-email") ||
+        "soyemmanueldavezac@gmail.com";
+      try {
+        await navigator.clipboard.writeText(email);
+        const currentLang = document.documentElement.lang === "en" ? "en" : "es";
+        if (copyText) {
+          copyText.textContent =
+            copyText.getAttribute(`data-copied-${currentLang}`) ||
+            (currentLang === "en" ? "Copied!" : "¡Copiado!");
+        }
+        if (copyIcon) copyIcon.classList.add("hidden");
+        if (checkIcon) checkIcon.classList.remove("hidden");
+        if (feedback) feedback.classList.remove("opacity-0");
+
+        setTimeout(() => {
+          const resetLang = document.documentElement.lang === "en" ? "en" : "es";
+          if (copyText) {
+            copyText.textContent =
+              copyText.getAttribute(`data-${resetLang}`) ||
+              (resetLang === "en" ? "Copy" : "Copiar");
+          }
+          if (copyIcon) copyIcon.classList.remove("hidden");
+          if (checkIcon) checkIcon.classList.add("hidden");
+          if (feedback) feedback.classList.add("opacity-0");
+        }, 2500);
+      } catch (err) {
+        console.error("Error al copiar:", err);
+      }
+    });
+  }
+
+  const backToTopBtn = document.getElementById("back-to-top");
+  const mobileChipTooltip = document.getElementById("mobile-chip-tooltip");
+
+  const syncBackToTop = () => {
+    if (!backToTopBtn) return;
+    const tooltipVisible =
+      mobileChipTooltip !== null && !mobileChipTooltip.classList.contains("hidden");
+    const show = window.scrollY > 420 && !tooltipVisible;
+    backToTopBtn.classList.toggle("opacity-100", show);
+    backToTopBtn.classList.toggle("pointer-events-auto", show);
+    backToTopBtn.classList.toggle("translate-y-0", show);
+    backToTopBtn.classList.toggle("opacity-0", !show);
+    backToTopBtn.classList.toggle("pointer-events-none", !show);
+    backToTopBtn.classList.toggle("translate-y-2", !show);
+  };
+
+  syncBackToTop();
+  window.addEventListener("scroll", syncBackToTop, { passive: true });
+  if (mobileChipTooltip) {
+    new MutationObserver(syncBackToTop).observe(mobileChipTooltip, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+  }
+
+  backToTopBtn?.addEventListener("click", () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+</script>
