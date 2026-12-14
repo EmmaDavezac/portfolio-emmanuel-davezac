@@ -205,6 +205,19 @@ body {
   white-space: nowrap;
   padding-inline: 0.75rem;
 }
+.carousel-container,
+.carousel-lightbox {
+  touch-action: pan-y;
+}
+.carousel-track,
+.carousel-lightbox-track {
+  transition-duration: 420ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.carousel-track.is-dragging,
+.carousel-lightbox-track.is-dragging {
+  transition: none;
+}
 .tech-chip {
   position: relative;
 }
@@ -256,6 +269,13 @@ body {
     flex: 1 1 0;
     padding-inline: 0.5rem;
     font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track,
+  .carousel-lightbox-track {
+    transition-duration: 1ms !important;
   }
 }
 

@@ -2,6 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://portfolio-emmanuel-davezac.vercel.app/sitemap.xml
-
-# Delay for bots (in seconds)
-Crawl-delay: 1

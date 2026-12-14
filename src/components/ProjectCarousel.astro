@@ -284,6 +284,7 @@ const carouselId = `carousel-${projectName}`;
       const closeLightboxBtn = lightbox?.querySelector('.carousel-lightbox-close') as HTMLButtonElement | null;
       const lightboxImages = lightbox?.querySelectorAll('.carousel-lightbox-slide img') as NodeListOf<HTMLImageElement> | undefined;
       let currentIndex = 0;
+      let suppressCarouselClick = false;
 
       function currentImageIndex() {
         const index = currentIndex - imageOffset;
@@ -332,6 +333,10 @@ const carouselId = `carousel-${projectName}`;
 
       carousel.addEventListener('click', (e) => {
         const target = e.target as HTMLElement;
+        if (suppressCarouselClick) {
+          suppressCarouselClick = false;
+          return;
+        }
         if (target.closest('.carousel-prev, .carousel-next, .carousel-dot, .carousel-expand, .video-play')) return;
         openLightbox();
       });
@@ -407,36 +412,71 @@ const carouselId = `carousel-${projectName}`;
         });
       });
 
-      // Swipe táctil en móviles
-      let touchStartX = 0;
-      let touchEndX = 0;
+      function enableSwipeNavigation(
+        surface: HTMLElement,
+        swipeTrack: HTMLElement,
+        onSwipe: (direction: -1 | 1) => void,
+        onDrag?: () => void,
+      ) {
+        let pointerId: number | null = null;
+        let startX = 0;
+        let deltaX = 0;
+        let didMove = false;
 
-      carousel.addEventListener('touchstart', (e: TouchEvent) => {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
+        surface.addEventListener("pointerdown", (event: PointerEvent) => {
+          if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+          if (event.target instanceof Element && event.target.closest("button, a")) return;
+          pointerId = event.pointerId;
+          startX = event.clientX;
+          deltaX = 0;
+          didMove = false;
+          surface.setPointerCapture(pointerId);
+        });
 
-      carousel.addEventListener('touchend', (e: TouchEvent) => {
-        touchEndX = e.changedTouches[0].screenX;
-        const diff = touchStartX - touchEndX;
-        if (Math.abs(diff) > 40) {
-          if (diff > 0) {
-            updateSlide(currentIndex + 1);
-          } else {
-            updateSlide(currentIndex - 1);
+        surface.addEventListener("pointermove", (event: PointerEvent) => {
+          if (event.pointerId !== pointerId) return;
+          deltaX = event.clientX - startX;
+          if (Math.abs(deltaX) > 6) {
+            didMove = true;
+            swipeTrack.classList.add("is-dragging");
+            swipeTrack.style.transform = `translateX(calc(-${currentIndex * 100}% + ${deltaX}px))`;
+            event.preventDefault();
           }
-        }
-      }, { passive: true });
+        });
 
-      let lightboxTouchStartX = 0;
-      lightbox?.addEventListener('touchstart', (e: TouchEvent) => {
-        lightboxTouchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
-      lightbox?.addEventListener('touchend', (e: TouchEvent) => {
-        const diff = lightboxTouchStartX - e.changedTouches[0].screenX;
-        if (Math.abs(diff) > 40) {
-          updateSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
-        }
-      }, { passive: true });
+        const finishSwipe = (event: PointerEvent) => {
+          if (event.pointerId !== pointerId) return;
+          if (surface.hasPointerCapture(pointerId)) surface.releasePointerCapture(pointerId);
+          pointerId = null;
+          swipeTrack.classList.remove("is-dragging");
+
+          if (event.type === "pointerup" && Math.abs(deltaX) >= Math.max(36, surface.clientWidth * 0.16)) {
+            onSwipe(deltaX < 0 ? 1 : -1);
+          } else {
+            updateSlide(currentIndex);
+          }
+
+          if (event.type === "pointerup" && didMove) onDrag?.();
+        };
+
+        surface.addEventListener("pointerup", finishSwipe);
+        surface.addEventListener("pointercancel", finishSwipe);
+      }
+
+      enableSwipeNavigation(carousel, track, (direction) => {
+        updateSlide(currentIndex + direction);
+      }, () => {
+        suppressCarouselClick = true;
+        window.setTimeout(() => {
+          suppressCarouselClick = false;
+        }, 0);
+      });
+
+      if (lightbox && lightboxTrack) {
+        enableSwipeNavigation(lightbox, lightboxTrack, (direction) => {
+          updateSlide(currentIndex + direction);
+        });
+      }
 
       document.addEventListener('keydown', (e: KeyboardEvent) => {
         if (!lightbox?.open) return;
