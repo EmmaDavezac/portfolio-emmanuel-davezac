@@ -1,13 +1,13 @@
-# Luciano Emmanuel Davezac — Fullstack Developer Portfolio
+# Emmanuel Davezac — Full Stack Developer Portfolio
 
 [![Astro](https://img.shields.io/badge/Astro-5.x-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-black?style=flat-square&logo=vercel&logoColor=white)](https://portfolio-emmanuel.vercel.app)
 
-Portafolio web profesional de **Luciano Emmanuel Davezac**, Analista Universitario en Sistemas y estudiante avanzado de Ingeniería en Sistemas de Información (UTN FRCU). Especializado en arquitectura y desarrollo fullstack con **React**, **Django** y **.NET**.
+Portafolio web profesional de **Emmanuel Davezac**, Analista Universitario en Sistemas de Información y estudiante de Ingeniería en Sistemas de Información (UTN FRCU). Experiencia en desarrollo Full Stack con proyectos web, de datos e IoT.
 
-🌐 **Sitio web en producción:** [portfolio-emmanuel.vercel.app](https://portfolio-emmanuel.vercel.app)
+🌐 **Sitio web en producción:** [portfolio-emmanuel-davezac.vercel.app](https://portfolio-emmanuel-davezac.vercel.app)
 
 ---
 
@@ -63,6 +63,12 @@ Portafolio web profesional de **Luciano Emmanuel Davezac**, Analista Universitar
 5. **E-Library — Sistema de Gestión de Préstamos** *(Proyecto Final de Cátedra)*
    - Sistema de escritorio para gestión bibliotecaria integral, integración con Open Library API y reportes automatizados.
    - *Stack:* C#, .NET, WinForms, SQL Server.
+6. **Sistema de Monitoreo de Planta IoT** *(Proyecto académico, 2025)*
+   - Monitoreo de temperatura, humedad e intensidad lumínica con ESP32; envía alertas en tiempo real a Discord.
+   - [Video demostrativo](https://youtu.be/BPcWUMO_6Ww) · [Repositorio](https://github.com/EmmaDavezac/Automatizacion-Sistema-de-monitoreo-de-planta)
+7. **RPA TurismoCity** *(Proyecto académico, 2025)*
+   - Bot con TagUI y Python que busca vuelos, captura los resultados y los envía a Discord mediante un webhook.
+   - [Video demostrativo](https://drive.google.com/file/d/1Qb7A0wS_TsMIUit5D3BKSs_kQbrlzku8/view) · [Repositorio](https://github.com/EmmaDavezac/frcu-tagui/tree/main/projects/2025/TagUI/team%2010)
 
 ---
 
@@ -125,12 +131,26 @@ portfolio-emmanuel/
 └── package.json
 ```
 
+### Agregar capturas a un proyecto
+
+1. Guarda las imágenes optimizadas (preferentemente WebP) dentro de `public/projects/`, por ejemplo `portada-monitoreo-planta.webp` y `circuito-monitoreo-planta.webp`.
+2. En `src/data/projects.ts`, busca el proyecto y agrega las rutas a su propiedad `images`:
+
+   ```ts
+   images: [
+     "/projects/portada-monitoreo-planta.webp",
+     "/projects/circuito-monitoreo-planta.webp",
+   ],
+   ```
+
+3. La propiedad `images` alimenta tanto las tarjetas como la galería de detalle. La verificación del proyecto comprueba que cada archivo exista.
+
 ---
 
 ## 📬 Contacto
 
-- **Email:** [lucianodavezac@gmail.com](mailto:lucianodavezac@gmail.com)
+- **Email:** [soyemmanueldavezac@gmail.com](mailto:soyemmanueldavezac@gmail.com)
 - **LinkedIn:** [linkedin.com/in/emmanueldavezac](https://linkedin.com/in/emmanueldavezac)
 - **GitHub:** [github.com/EmmaDavezac](https://github.com/EmmaDavezac)
-- **WhatsApp:** [+54 9 343 847-1858](https://wa.me/5493438471858)
+- **Teléfono:** +54 3438 471858
 - **Ubicación:** Concepción del Uruguay, Entre Ríos, Argentina

@@ -4,28 +4,37 @@ import { portfolioCopy } from "../i18n/portfolio";
 
 interface Props {
   projectName: string;
-  totalImages: number;
+  images: string[];
+  videoEmbedUrl?: string;
+  videoPosterUrl?: string;
+  videoLinkUrl?: string;
   alt: string;
   altEn?: string;
   lang?: Lang;
   priority?: boolean;
 }
 
-const { projectName, totalImages, alt, altEn = alt, lang = "es", priority = false } = Astro.props;
+const { projectName, images, videoEmbedUrl, videoPosterUrl, videoLinkUrl, alt, altEn = alt, lang = "es", priority = false } = Astro.props;
 const c = portfolioCopy.carousel;
-const images = Array.from({ length: totalImages }, (_, i) => 
-  `/projects/${projectName}-${i + 1}.webp`
-);
+const totalImages = images.length;
+const hasVideo = Boolean(videoEmbedUrl);
+const totalSlides = totalImages + (hasVideo ? 1 : 0);
 const carouselId = `carousel-${projectName}`;
 ---
 
-<div 
-  class="carousel-container relative w-full overflow-hidden rounded-lg bg-surface2 border border-line select-none group/carousel cursor-zoom-in" 
-  id={carouselId} 
-  data-total={totalImages}
+<div
+  class:list={[
+    "carousel-container relative w-full overflow-hidden rounded-lg select-none group/carousel",
+    hasVideo ? "bg-black" : "border border-line bg-surface2",
+    totalImages > 0 ? "cursor-zoom-in" : "",
+  ]}
+  id={carouselId}
+  data-total={totalSlides}
+  data-image-total={totalImages}
+  data-video-first={hasVideo ? "true" : "false"}
 >
-  {totalImages === 0 ? (
-    <div class="w-full aspect-[16/10] sm:aspect-[16/9] max-h-72 overflow-hidden bg-surface2 flex items-center justify-center">
+  {totalSlides === 0 ? (
+    <div data-image-frame class="w-full aspect-[16/10] sm:aspect-[16/9] max-h-72 overflow-hidden bg-surface2 animate-pulse flex items-center justify-center">
       <img 
         src="/project-placeholder.svg" 
         alt={lang === "en" ? `${altEn} — ${c.noPreview.en}` : `${alt} — ${c.noPreview.es}`}
@@ -40,8 +49,35 @@ const carouselId = `carousel-${projectName}`;
     </div>
   ) : (
     <div class="carousel-track flex w-full transition-transform duration-500 ease-out will-change-transform">
+      {hasVideo && (
+        <div class="carousel-slide relative w-full shrink-0 aspect-video overflow-hidden bg-black">
+          <div data-image-frame class="video-frame group/video absolute inset-0 overflow-hidden bg-surface2 animate-pulse">
+            <img
+              src={videoPosterUrl}
+              alt=""
+              aria-hidden="true"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover/video:scale-[1.015]"
+              loading="lazy"
+              decoding="async"
+            />
+            <a
+              href={videoLinkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="video-play absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-transparent"
+              aria-label={c.playVideoAria[lang]}
+            >
+              <span class="flex h-16 w-16 items-center justify-center rounded-full bg-slate-950/75 text-white shadow-xl backdrop-blur-sm transition duration-300 ease-out group-hover/video:scale-110 group-hover/video:bg-amber group-hover/video:text-slate-950">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13L19 12 8 5.5Z" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      )}
       {images.map((src, index) => (
-        <div class="carousel-slide w-full shrink-0 aspect-[16/10] sm:aspect-[16/9] max-h-72 overflow-hidden bg-surface2 flex items-center justify-center">
+        <div data-image-frame class="carousel-slide w-full shrink-0 aspect-[16/10] sm:aspect-[16/9] max-h-72 overflow-hidden bg-surface2 animate-pulse flex items-center justify-center">
           <img 
             src={src} 
             alt={lang === "en" ? `${altEn} — ${c.screenshot.en} ${index + 1}` : `${alt} — ${c.screenshot.es} ${index + 1}`}
@@ -50,7 +86,7 @@ const carouselId = `carousel-${projectName}`;
             data-fallback-src="/project-placeholder.svg"
             width="1280"
             height="720"
-            loading={index === 0 ? "eager" : "lazy"}
+            loading={index === 0 && priority ? "eager" : "lazy"}
             fetchpriority={priority && index === 0 ? "high" : undefined}
             decoding="async"
             class="w-full h-full object-cover object-center transition-transform duration-500 group-hover/carousel:scale-[1.02]"
@@ -64,6 +100,7 @@ const carouselId = `carousel-${projectName}`;
     <button
       type="button"
       class="carousel-expand absolute bottom-2.5 right-2.5 z-10 h-9 rounded-md border border-line/80 bg-bg/85 px-2.5 text-slate-200 backdrop-blur flex items-center gap-1.5 transition-all opacity-100 sm:opacity-0 sm:group-hover/carousel:opacity-100 hover:border-amber hover:text-amber focus:opacity-100 focus-visible:text-amber cursor-pointer shadow-lg"
+      hidden={hasVideo}
       aria-label={c.expandAria[lang]}
       data-aria-es={c.expandAria.es}
       data-aria-en={c.expandAria.en}
@@ -75,7 +112,7 @@ const carouselId = `carousel-${projectName}`;
     </button>
   )}
 
-  {totalImages > 1 && (
+  {totalSlides > 1 && (
     <>
       <!-- Botón Anterior -->
       <button 
@@ -105,19 +142,19 @@ const carouselId = `carousel-${projectName}`;
       
       <!-- Indicador contador numérico sutil -->
       <div class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-md bg-bg/80 border border-line/60 backdrop-blur font-mono text-[10px] text-slate-400 select-none">
-        <span class="carousel-counter-current text-slate-200 font-semibold">1</span>/{totalImages}
+        <span class="carousel-counter-current text-slate-200 font-semibold">1</span>/{totalSlides}
       </div>
 
-      {totalImages <= 7 && (
+      {totalSlides <= 7 && (
         <div class="carousel-dots absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-bg/70 backdrop-blur border border-line/50">
-          {images.map((_, index) => (
+          {Array.from({ length: totalSlides }, (_, index) => (
             <button
               type="button"
               class={`carousel-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer ${index === 0 ? 'w-5 bg-amber' : 'w-1.5 bg-slate-500/60 hover:bg-slate-400'}`}
               data-index={index}
-              aria-label={`${c.gotoAria[lang]} ${index + 1}`}
-              data-aria-es={`${c.gotoAria.es} ${index + 1}`}
-              data-aria-en={`${c.gotoAria.en} ${index + 1}`}
+              aria-label={hasVideo && index === 0 ? c.goToVideoAria[lang] : `${c.gotoAria[lang]} ${index - (hasVideo ? 1 : 0) + 1}`}
+              data-aria-es={hasVideo && index === 0 ? c.goToVideoAria.es : `${c.gotoAria.es} ${index - (hasVideo ? 1 : 0) + 1}`}
+              data-aria-en={hasVideo && index === 0 ? c.goToVideoAria.en : `${c.gotoAria.en} ${index - (hasVideo ? 1 : 0) + 1}`}
             />
           ))}
         </div>
@@ -211,6 +248,16 @@ const carouselId = `carousel-${projectName}`;
       }
     });
 
+    document.querySelectorAll<HTMLImageElement>('.carousel-container [data-image-frame] img').forEach((img) => {
+      const frame = img.closest<HTMLElement>("[data-image-frame]");
+      if (!frame || img.dataset.loadingBound === "true") return;
+      img.dataset.loadingBound = "true";
+      const finishLoading = () => frame.classList.remove("animate-pulse");
+      img.addEventListener("load", finishLoading, { once: true });
+      img.addEventListener("error", finishLoading, { once: true });
+      if (img.complete) finishLoading();
+    });
+
     document.querySelectorAll('.carousel-container').forEach((container) => {
       const carousel = container as HTMLElement;
       if (carousel.dataset.initialized === 'true') return;
@@ -223,6 +270,9 @@ const carouselId = `carousel-${projectName}`;
       const counterCurrent = carousel.querySelector('.carousel-counter-current') as HTMLElement | null;
       const expandBtn = carousel.querySelector('.carousel-expand') as HTMLButtonElement | null;
       const total = parseInt(carousel.dataset.total || '1', 10);
+      const imageTotal = parseInt(carousel.dataset.imageTotal || '0', 10);
+      const videoFirst = carousel.dataset.videoFirst === 'true';
+      const imageOffset = videoFirst ? 1 : 0;
 
       if (!track) return;
 
@@ -235,12 +285,17 @@ const carouselId = `carousel-${projectName}`;
       const lightboxImages = lightbox?.querySelectorAll('.carousel-lightbox-slide img') as NodeListOf<HTMLImageElement> | undefined;
       let currentIndex = 0;
 
+      function currentImageIndex() {
+        const index = currentIndex - imageOffset;
+        return index >= 0 && index < imageTotal ? index : -1;
+      }
+
       function hydrateLightboxImages(index: number) {
         if (!lightboxImages || lightboxImages.length === 0) return;
         const indices = [
           index,
-          (index + 1) % total,
-          (index - 1 + total) % total,
+          (index + 1) % imageTotal,
+          (index - 1 + imageTotal) % imageTotal,
         ];
         indices.forEach((idx) => {
           const img = lightboxImages[idx];
@@ -261,8 +316,9 @@ const carouselId = `carousel-${projectName}`;
       }
 
       function openLightbox() {
-        if (lightbox) {
-          updateLightboxSlide(currentIndex);
+        const imageIndex = currentImageIndex();
+        if (lightbox && imageIndex >= 0) {
+          updateLightboxSlide(imageIndex);
           lightbox.showModal();
           document.body.classList.add('carousel-modal-open');
         }
@@ -276,7 +332,7 @@ const carouselId = `carousel-${projectName}`;
 
       carousel.addEventListener('click', (e) => {
         const target = e.target as HTMLElement;
-        if (target.closest('.carousel-prev, .carousel-next, .carousel-dot, .carousel-expand')) return;
+        if (target.closest('.carousel-prev, .carousel-next, .carousel-dot, .carousel-expand, .video-play')) return;
         openLightbox();
       });
 
@@ -303,7 +359,9 @@ const carouselId = `carousel-${projectName}`;
           track.style.transform = `translateX(-${currentIndex * 100}%)`;
         }
 
-        updateLightboxSlide(currentIndex);
+        const imageIndex = currentImageIndex();
+        if (imageIndex >= 0) updateLightboxSlide(imageIndex);
+        if (expandBtn) expandBtn.hidden = imageIndex < 0;
 
         if (counterCurrent) {
           counterCurrent.textContent = String(currentIndex + 1);

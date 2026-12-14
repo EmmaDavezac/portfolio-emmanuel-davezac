@@ -27,6 +27,11 @@ export interface TimelineCard {
   title: LocalizedText;
   detail: LocalizedText;
   relatedProjects: string[];
+  certificateUrl?: string;
+}
+
+function defineTimelineCards(items: TimelineCard[]): TimelineCard[] {
+  return items;
 }
 
 export const portfolioCopy = {
@@ -104,6 +109,10 @@ export const portfolioCopy = {
       es: "Desarrollador Full Stack",
       en: "Full Stack Developer",
     },
+    availability: {
+      es: "Disponible para jornada completa · Remoto o presencial",
+      en: "Open to full-time roles · Remote or on-site",
+    },
     bio: {
       es: "Desarrollo aplicaciones que resuelven problemas reales, desde la arquitectura del sistema hasta la experiencia del usuario. Me interesa construir soluciones útiles, mantenibles y pensadas para su uso cotidiano.",
       en: "I build applications that solve real-world problems, from system architecture through to the user experience. I focus on crafting useful, maintainable software solutions designed for everyday use.",
@@ -112,18 +121,19 @@ export const portfolioCopy = {
       es: "Descargar CV",
       en: "Download CV",
     },
+    contact: {
+      es: "Hablemos",
+      en: "Get in touch",
+    },
   },
   projectsSection: {
     eyebrow: { es: "Proyectos/", en: "Projects/" },
-    heading: { es: "Proyectos destacados", en: "Featured Projects" },
+    heading: { es: "Proyectos", en: "Projects" },
     filtersAria: { es: "Filtros de proyectos", en: "Project filters" },
     filters: [
+      { key: "destacados", label: { es: "Destacados", en: "Featured" }, widthClass: "w-[6.25rem]" },
+      { key: "complementarios", label: { es: "Complementarios", en: "Complementary" }, widthClass: "w-[9rem]" },
       { key: "todos", label: { es: "Todos", en: "All" }, widthClass: "w-[4.75rem]" },
-      { key: "fullstack", label: { es: "Full Stack", en: "Full Stack" }, widthClass: "w-[6.75rem]" },
-      { key: "seguridad", label: { es: "Seguridad", en: "Security" }, widthClass: "w-[6.25rem]" },
-      { key: "freelance", label: { es: "Freelance", en: "Freelance" }, widthClass: "w-[6.25rem]" },
-      { key: "academico", label: { es: "Académico", en: "Academic" }, widthClass: "w-[6.25rem]" },
-      { key: "escritorio", label: { es: "Escritorio", en: "Desktop" }, widthClass: "w-[6.75rem]" },
     ],
     code: { es: "Código", en: "Code" },
     details: { es: "Detalles", en: "Details" },
@@ -187,22 +197,42 @@ export const portfolioCopy = {
       },
       {
         role: {
-          es: "Investigador",
-          en: "Researcher",
+          es: "Becario investigador — NLP y bases de datos",
+          en: "Research Fellow — NLP & Databases",
         },
         period: {
-          es: "2023 — Actualidad",
-          en: "2023 — Present",
+          es: "2023 — 2025",
+          en: "2023 — 2025",
         },
         place: {
           es: "GIBD — Grupo de Investigación en Bases de Datos · UTN FRCU",
           en: "GIBD — Database Research Group · UTN FRCU",
         },
         description: {
-          es: "Desarrollo y mantengo la plataforma institucional del grupo para publicar investigaciones y trabajos académicos, organizar demostradores interactivos y mostrar prototipos con modelos de datos.",
-          en: "I develop and maintain the group's institutional platform to publish scientific research and academic papers, organize interactive demonstrations, and showcase working prototypes built with data models.",
+          es: "Desarrollo en Python y entrenamiento de modelos neuronales con foco en procesamiento de lenguaje natural (NLP).",
+          en: "Python development and neural model training focused on natural language processing (NLP).",
         },
-        tags: ["Python", "PostgreSQL", "Pandas", "NumPy", "Scikit-learn", "npm"],
+        tags: ["Python", "NLP"],
+        relatedProjects: [],
+      },
+      {
+        role: {
+          es: "Desarrollador frontend",
+          en: "Frontend Developer",
+        },
+        period: {
+          es: "2026 — Actualidad",
+          en: "2026 — Present",
+        },
+        place: {
+          es: "GIBD — Grupo de Investigación en Bases de Datos · UTN FRCU",
+          en: "GIBD — Database Research Group · UTN FRCU",
+        },
+        description: {
+          es: "Desarrollo frontend de la web institucional del grupo, que reúne publicaciones, noticias, integrantes y demostradores de investigación.",
+          en: "Frontend development for the group's institutional website, bringing together publications, news, member profiles, and research demos.",
+        },
+        tags: ["React", "TypeScript", "Supabase", "PostgreSQL"],
         relatedProjects: ["gibd"],
       },
     ] satisfies ExperienceItem[],
@@ -210,6 +240,14 @@ export const portfolioCopy = {
   skillsSection: {
     eyebrow: { es: "Habilidades/", en: "Skills/" },
     heading: { es: "Habilidades", en: "Skills" },
+    language: {
+      title: { es: "Idiomas", en: "Languages" },
+      englishLevel: { es: "Inglés · Intermedio", en: "English · Intermediate" },
+      description: {
+        es: "Comprensión lectora y conversación fluida.",
+        en: "Reading comprehension and fluent conversation.",
+      },
+    },
     tooltipUsedIn: { es: "Se usó en:\n", en: "Used in:\n" },
     tooltipAdditional: {
       es: "Competencia técnica adicional",
@@ -225,12 +263,18 @@ export const portfolioCopy = {
           en: "I design robust REST APIs, separate responsibilities across microservices, and build centralized authentication and maintainable business logic.",
         },
         chips: [
-          { label: { es: "Python (Django / FastAPI / Flask)", en: "Python (Django / FastAPI / Flask)" }, projectSlugs: ["sga", "indi-ar"] },
-          { label: { es: "Java (Spring Boot)", en: "Java (Spring Boot)" }, projectSlugs: ["vincula-up"] },
+          { label: { es: "Python", en: "Python" }, projectSlugs: ["sga", "indi-ar", "sistema-recomendador", "rpa-turismocity"] },
+          { label: { es: "Django", en: "Django" }, projectSlugs: ["sga"] },
+          { label: { es: "FastAPI", en: "FastAPI" }, projectSlugs: ["sistema-recomendador"] },
+          { label: { es: "Flask", en: "Flask" }, projectSlugs: ["indi-ar"] },
+          { label: { es: "Java", en: "Java" }, projectSlugs: ["vincula-up"] },
+          { label: { es: "Spring Boot", en: "Spring Boot" }, projectSlugs: ["vincula-up"] },
           { label: { es: ".NET", en: ".NET" }, projectSlugs: ["e-library"] },
-          { label: { es: "Microservicios & BFF", en: "Microservices & BFF" }, projectSlugs: ["vincula-up"] },
+          { label: { es: "Microservicios", en: "Microservices" }, projectSlugs: ["vincula-up"] },
+          { label: { es: "BFF", en: "BFF" }, projectSlugs: ["vincula-up"] },
           { label: { es: "APIs RESTful", en: "RESTful APIs" }, projectSlugs: ["sga", "vincula-up"] },
-          { label: { es: "Keycloak & OAuth 2.0", en: "Keycloak & OAuth 2.0" }, projectSlugs: ["vincula-up"] },
+          { label: { es: "Keycloak", en: "Keycloak" }, projectSlugs: ["vincula-up"] },
+          { label: { es: "OAuth 2.0", en: "OAuth 2.0" }, projectSlugs: ["vincula-up", "secure-campus"] },
         ],
       },
       {
@@ -260,7 +304,9 @@ export const portfolioCopy = {
           en: "I apply security by design: vulnerability mitigation, auditing, encryption, and targeted protection against attacks aimed at AI-powered web applications.",
         },
         chips: [
-          { label: { es: "OAuth 2.0 / NextAuth / JWT", en: "OAuth 2.0 / NextAuth / JWT" }, projectSlugs: ["sga", "secure-campus"] },
+          { label: { es: "OAuth 2.0", en: "OAuth 2.0" }, projectSlugs: ["vincula-up", "secure-campus"] },
+          { label: { es: "NextAuth", en: "NextAuth" }, projectSlugs: ["secure-campus"] },
+          { label: { es: "JWT", en: "JWT" }, projectSlugs: ["sga"] },
           { label: { es: "Web App Firewall", en: "Web App Firewall" }, projectSlugs: ["secure-campus"] },
           { label: { es: "Mitigación OWASP Top 10", en: "OWASP Top 10 Mitigation" }, projectSlugs: ["secure-campus"] },
           { label: { es: "Row Level Security", en: "Row Level Security" }, projectSlugs: ["secure-campus"] },
@@ -280,7 +326,7 @@ export const portfolioCopy = {
           { label: { es: "PostgreSQL", en: "PostgreSQL" }, projectSlugs: ["evolet-nails", "vincula-up", "gibd"] },
           { label: { es: "MySQL", en: "MySQL" }, projectSlugs: ["indi-ar"] },
           { label: { es: "SQL Server", en: "SQL Server" }, projectSlugs: ["e-library"] },
-          { label: { es: "SQLite", en: "SQLite" }, projectSlugs: [] },
+          { label: { es: "SQLite", en: "SQLite" }, projectSlugs: ["sistema-recomendador"] },
           { label: { es: "Supabase", en: "Supabase" }, projectSlugs: ["secure-campus", "evolet-nails", "gibd"] },
         ],
       },
@@ -294,11 +340,13 @@ export const portfolioCopy = {
         },
         chips: [
           { label: { es: "Docker", en: "Docker" }, projectSlugs: ["sga", "vincula-up", "indi-ar"] },
-          { label: { es: "Git · GitHub Flow", en: "Git · GitHub Flow" }, projectSlugs: ["sga", "evolet-nails", "vincula-up", "secure-campus", "gibd", "indi-ar", "e-library"] },
+          { label: { es: "Git", en: "Git" }, projectSlugs: ["sga", "evolet-nails", "vincula-up", "secure-campus", "gibd", "indi-ar", "e-library"] },
+          { label: { es: "GitHub Flow", en: "GitHub Flow" }, projectSlugs: [] },
           { label: { es: "Linux", en: "Linux" }, projectSlugs: [] },
           { label: { es: "Vercel", en: "Vercel" }, projectSlugs: ["sga", "evolet-nails", "vincula-up", "secure-campus", "gibd"] },
           { label: { es: "Render", en: "Render" }, projectSlugs: [] },
-          { label: { es: "SCRUM / Jira", en: "SCRUM / Jira" }, projectSlugs: ["vincula-up"] },
+          { label: { es: "SCRUM", en: "SCRUM" }, projectSlugs: ["vincula-up"] },
+          { label: { es: "Jira", en: "Jira" }, projectSlugs: ["vincula-up"] },
         ],
       },
       {
@@ -310,12 +358,21 @@ export const portfolioCopy = {
           en: "I work with natural language processing, large language model integrations, robotic process automation, and embedded hardware systems.",
         },
         chips: [
-          { label: { es: "NLP", en: "NLP" }, projectSlugs: ["gibd"] },
-          { label: { es: "APIs LLM (Groq)", en: "LLM APIs (Groq)" }, projectSlugs: ["secure-campus"] },
-          { label: { es: "Pandas · NumPy · Scikit-learn", en: "Pandas · NumPy · Scikit-learn" }, projectSlugs: ["gibd"] },
-          { label: { es: "Jupyter · CRISP-DM", en: "Jupyter · CRISP-DM" }, projectSlugs: ["gibd"] },
-          { label: { es: "RPA (TagUI · Selenium)", en: "RPA (TagUI · Selenium)" }, projectSlugs: [] },
-          { label: { es: "IoT (ESP32 · Arduino)", en: "IoT (ESP32 · Arduino)" }, projectSlugs: [] },
+          { label: { es: "NLP", en: "NLP" }, projectSlugs: [] },
+          { label: { es: "APIs para LLMs", en: "LLM APIs" }, projectSlugs: ["secure-campus"] },
+          { label: { es: "Groq API", en: "Groq API" }, projectSlugs: ["secure-campus"] },
+          { label: { es: "Pandas", en: "Pandas" }, projectSlugs: ["sistema-recomendador"] },
+          { label: { es: "NumPy", en: "NumPy" }, projectSlugs: [] },
+          { label: { es: "Scikit-learn", en: "Scikit-learn" }, projectSlugs: ["sistema-recomendador"] },
+          { label: { es: "Jupyter", en: "Jupyter" }, projectSlugs: ["sistema-recomendador"] },
+          { label: { es: "CRISP-DM", en: "CRISP-DM" }, projectSlugs: ["sistema-recomendador"] },
+          { label: { es: "RPA", en: "RPA" }, projectSlugs: ["rpa-turismocity"] },
+          { label: { es: "TagUI", en: "TagUI" }, projectSlugs: ["rpa-turismocity"] },
+          { label: { es: "Selenium", en: "Selenium" }, projectSlugs: [] },
+          { label: { es: "IoT", en: "IoT" }, projectSlugs: ["monitoreo-planta-iot"] },
+          { label: { es: "ESP32", en: "ESP32" }, projectSlugs: ["monitoreo-planta-iot"] },
+          { label: { es: "Arduino", en: "Arduino" }, projectSlugs: ["monitoreo-planta-iot"] },
+          { label: { es: "C++", en: "C++" }, projectSlugs: ["monitoreo-planta-iot"] },
         ],
       },
     ] satisfies SkillCard[],
@@ -338,14 +395,14 @@ export const portfolioCopy = {
         relatedProjects: ["vincula-up", "secure-campus", "e-library"],
       },
       {
-        period: { es: "2025", en: "2025" },
+        period: { es: "Febrero 2026", en: "February 2026" },
         title: {
           es: "Analista Universitario en Sistemas de Información",
           en: "University Analyst in Information Systems",
         },
         detail: {
-          es: "UTN FRCU — Finalizado",
-          en: "UTN FRCU — Completed",
+          es: "UTN FRCU — Título obtenido; proyecto de graduación: SGA",
+          en: "UTN FRCU — Degree awarded; graduation project: SGA",
         },
         relatedProjects: ["sga"],
       },
@@ -367,12 +424,24 @@ export const portfolioCopy = {
     eyebrow: { es: "Certificaciones/", en: "Certifications/" },
     heading: { es: "Certificaciones", en: "Certifications" },
     relatedLabel: { es: "Proyecto:", en: "Project:" },
-    items: [
+    viewCertificate: { es: "Ver certificado", en: "View certificate" },
+    items: defineTimelineCards([
       {
         period: { es: "2026", en: "2026" },
         title: { es: "Python", en: "Python" },
         detail: { es: "FreeCodeCamp", en: "FreeCodeCamp" },
         relatedProjects: [],
+        certificateUrl: "/certificates/Python%20FreecodeCamp..png",
+      },
+      {
+        period: { es: "Julio 2026", en: "July 2026" },
+        title: {
+          es: "Proyecto de Integración de Funciones Universitarias — PPS en Tecnologías y Herramientas Emergentes",
+          en: "University Integration Project — Supervised Internship Training in Emerging Technologies",
+        },
+        detail: { es: "UTN — Angular y Spring Boot", en: "UTN — Angular and Spring Boot" },
+        relatedProjects: [],
+        certificateUrl: "/certificates/Proyecto%20de%20Integraci%C3%B3n%20de%20Funciones%20Universitarias%20%E2%80%94%20PPS%20en%20Tecnolog%C3%ADas%20y%20Herramientas%20Emergentes.jpg",
       },
       {
         period: { es: "2023", en: "2023" },
@@ -382,6 +451,7 @@ export const portfolioCopy = {
         },
         detail: { es: "Codo a Codo 4.0", en: "Codo a Codo 4.0" },
         relatedProjects: ["indi-ar"],
+        certificateUrl: "/certificates/Desarrollo%20Full%20Stack%20con%20Python.jpg",
       },
       {
         period: { es: "2023", en: "2023" },
@@ -391,6 +461,7 @@ export const portfolioCopy = {
         },
         detail: { es: "Codo a Codo 4.0", en: "Codo a Codo 4.0" },
         relatedProjects: [],
+        certificateUrl: "/certificates/Desarrollo%20Full%20Stack%20con%20Java.jpg",
       },
       {
         period: { es: "2023", en: "2023" },
@@ -400,12 +471,14 @@ export const portfolioCopy = {
         },
         detail: { es: "UTN FRRE", en: "UTN FRRE" },
         relatedProjects: [],
+        certificateUrl: "/certificates/Diplomatura%20Universitaria%20en%20Programaci%C3%B3n%20.NET.jpg",
       },
       {
         period: { es: "2022", en: "2022" },
         title: { es: "Diseñador UX/UI", en: "UX/UI Designer" },
         detail: { es: "Codo a Codo 4.0", en: "Codo a Codo 4.0" },
         relatedProjects: [],
+        certificateUrl: "/certificates/Dise%C3%B1ador%20UXUI.jpg",
       },
       {
         period: { es: "2022", en: "2022" },
@@ -415,15 +488,16 @@ export const portfolioCopy = {
         },
         detail: { es: "UTN FRBA", en: "UTN FRBA" },
         relatedProjects: [],
+        certificateUrl: "/certificates/Desarrollo%20Web%20%E2%80%94%20Front%20End.jpg",
       },
-    ] satisfies TimelineCard[],
+    ]),
   },
   footer: {
     eyebrow: { es: "Contacto/", en: "Contact/" },
-    heading: { es: "¿Trabajamos juntos?", en: "Let’s work together?" },
+    heading: { es: "¿Hablamos sobre una oportunidad?", en: "Let’s discuss an opportunity" },
     subtitle: {
-      es: "Disponible para nuevos proyectos y oportunidades como desarrollador Full Stack.",
-      en: "Available for new projects and Full Stack developer opportunities.",
+      es: "Busco oportunidades Full Stack de jornada completa, en modalidad remota o presencial. Escribime y coordinamos una conversación.",
+      en: "I’m open to full-time Full Stack opportunities, remote or on-site. Email me and let’s talk.",
     },
     copyAria: {
       es: "Copiar email al portapapeles",
@@ -444,9 +518,11 @@ export const portfolioCopy = {
   carousel: {
     expand: { es: "Ampliar", en: "Expand" },
     expandAria: { es: "Ampliar imagen", en: "Expand image" },
+    playVideoAria: { es: "Reproducir video", en: "Play video" },
     prevAria: { es: "Imagen anterior", en: "Previous image" },
     nextAria: { es: "Imagen siguiente", en: "Next image" },
     gotoAria: { es: "Ir a imagen", en: "Go to image" },
+    goToVideoAria: { es: "Ir al video", en: "Go to video" },
     closeAria: { es: "Cerrar imagen ampliada", en: "Close enlarged image" },
     prevLightboxAria: { es: "Imagen anterior ampliada", en: "Previous enlarged image" },
     nextLightboxAria: { es: "Imagen siguiente ampliada", en: "Next enlarged image" },
@@ -465,6 +541,8 @@ export const portfolioCopy = {
     challengeHeading: { es: "El problema", en: "The problem" },
     solutionEyebrow: { es: "Solución/", en: "Solution/" },
     solutionHeading: { es: "Cómo lo resolví", en: "How I solved it" },
+    outcomeEyebrow: { es: "Resultado/", en: "Outcome/" },
+    outcomeHeading: { es: "Qué quedó", en: "What was delivered" },
     featuresEyebrow: { es: "Funcionalidades/", en: "Features/" },
     featuresHeading: { es: "Características principales", en: "Key features" },
     techEyebrow: { es: "Tecnologías/", en: "Technologies/" },

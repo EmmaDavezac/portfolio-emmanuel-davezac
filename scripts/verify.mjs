@@ -118,8 +118,8 @@ for (const file of requiredPublicFiles) {
 }
 
 for (const project of projects) {
-  if (!project.images.length) {
-    errors.push(`Project '${project.slug}' has no images declared`);
+  if (!project.images.length && !project.videoEmbedUrl) {
+    errors.push(`Project '${project.slug}' has no images or video declared`);
   }
   for (const imgPath of project.images) {
     const fullPath = path.join(publicDir, imgPath.replace(/^\//, ""));

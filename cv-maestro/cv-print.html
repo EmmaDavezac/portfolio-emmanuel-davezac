@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emmanuel Davezac — CV</title>
+    <script>
+      const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "es";
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #172033;
+        background: #e8edf3;
+        font-size: 9.6pt;
+        line-height: 1.35;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      .cv { display: none; }
+      html[data-lang="es"] .cv-es,
+      html[data-lang="en"] .cv-en { display: block; }
+      .sheet {
+        position: relative;
+        width: 210mm;
+        min-height: 297mm;
+        margin: 16px auto;
+        padding: 14mm 15mm 16mm;
+        background: white;
+        box-shadow: 0 8px 32px #17203320;
+      }
+      .sheet + .sheet { page-break-before: always; }
+      h1, h2, h3, p { margin: 0; }
+      h1 { font-size: 25pt; line-height: 1.05; letter-spacing: -0.5pt; }
+      h2 {
+        margin: 13px 0 7px;
+        padding-bottom: 4px;
+        border-bottom: 1.5px solid #d5dee9;
+        color: #126b74;
+        font-size: 10pt;
+        letter-spacing: 0.3pt;
+      }
+      h3 { font-size: 9.5pt; }
+      a { color: inherit; text-decoration: none; }
+      .header { padding-bottom: 10px; border-bottom: 3px solid #126b74; }
+      .header-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .identity { min-width: 0; }
+      .qr-block { flex: 0 0 23mm; text-align: center; }
+      .qr { display: block; width: 21mm; height: 21mm; margin: 0 auto; }
+      .qr-label { margin-top: 2px; color: #526174; font-size: 7pt; }
+      .headline { margin-top: 5px; color: #126b74; font-size: 12pt; font-weight: 700; }
+      .availability { margin-top: 4px; color: #48566a; font-size: 9pt; }
+      .contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        margin-top: 8px;
+        color: #48566a;
+        font-size: 8.4pt;
+      }
+      .contact a { color: #126b74; }
+      .profile { margin-top: 10px; color: #344154; }
+      .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 16px; }
+      .skill { color: #344154; font-size: 8.8pt; }
+      .skill strong { color: #172033; }
+      .entry { margin: 8px 0 0; }
+      .entry-head { display: flex; justify-content: space-between; gap: 12px; }
+      .period { flex: 0 0 auto; color: #64748b; font-size: 8pt; }
+      .org { margin-top: 1px; color: #526174; font-size: 8.4pt; }
+      ul { margin: 4px 0 0; padding-left: 15px; }
+      li { margin: 2px 0; padding-left: 1px; }
+      .project { margin-top: 10px; }
+      .project p { margin-top: 3px; color: #344154; }
+      .stack { color: #64748b !important; font-size: 8.4pt; }
+      .project-links { margin-top: 4px !important; color: #126b74 !important; font-size: 8.4pt; }
+      .project-links a { text-decoration: underline; text-underline-offset: 2px; }
+      .education { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+      .education p { margin-top: 2px; color: #526174; font-size: 8.3pt; }
+      .compact-list { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 18px; }
+      .footer { position: absolute; right: 15mm; bottom: 8mm; color: #94a3b8; font-size: 7pt; }
+      @page { size: A4; margin: 0; }
+      @media print {
+        :root { background: white; }
+        .sheet {
+          width: 210mm;
+          height: 297mm;
+          min-height: 0;
+          margin: 0;
+          padding: 14mm 15mm 16mm;
+          box-shadow: none;
+          overflow: hidden;
+          page-break-after: always;
+        }
+        .sheet:last-child { page-break-after: auto; }
+      }
+      @media screen and (max-width: 700px) {
+        .sheet { width: 100%; min-height: auto; margin: 0 0 12px; padding: 22px; }
+        .entry-head { display: block; }
+        .period { display: block; margin-top: 2px; }
+        .qr-block { flex-basis: 21mm; }
+        .qr { width: 20mm; height: 20mm; }
+        .footer { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cv cv-es">
+      <section class="sheet">
+        <header class="header">
+          <div class="header-main">
+            <div class="identity">
+              <h1>Emmanuel Davezac</h1>
+              <p class="headline">Desarrollador Full Stack</p>
+              <p class="availability">Jornada completa · Modalidad remota o presencial</p>
+              <div class="contact">
+                <span>Concepción del Uruguay, Entre Ríos, Argentina</span>
+                <a href="mailto:soyemmanueldavezac@gmail.com">soyemmanueldavezac@gmail.com</a>
+                <span>+54 3438 471858</span>
+                <a href="https://linkedin.com/in/emmanueldavezac">linkedin.com/in/emmanueldavezac</a>
+                <a href="https://github.com/EmmaDavezac">github.com/EmmaDavezac</a>
+              </div>
+            </div>
+            <div class="qr-block">
+              <img class="qr" src="../public/cv-portfolio-qr.png" alt="Código QR al portfolio de Emmanuel Davezac" />
+              <p class="qr-label">Portfolio</p>
+            </div>
+          </div>
+        </header>
+
+        <section>
+          <h2>Perfil profesional</h2>
+          <p class="profile">Analista Universitario en Sistemas de Información de UTN FRCU; cursado de Ingeniería en Sistemas de Información completado. Desarrollador Full Stack con experiencia en aplicaciones para comercio exterior, gestión de negocios y plataformas institucionales. Participé en proyectos desde el análisis y desarrollo hasta su puesta en producción, incluida una aplicación que hoy utiliza un negocio real.</p>
+        </section>
+
+        <section>
+          <h2>Habilidades técnicas</h2>
+          <div class="skills">
+            <p class="skill"><strong>Frontend:</strong> React, Angular, Next.js</p>
+            <p class="skill"><strong>Backend:</strong> Python, Django, Java, Spring Boot, FastAPI, Flask, .NET</p>
+            <p class="skill"><strong>Datos:</strong> PostgreSQL, MySQL, SQL Server, Supabase</p>
+            <p class="skill"><strong>DevOps:</strong> Docker, CI/CD, Linux, Vercel, Render</p>
+            <p class="skill"><strong>Herramientas y métodos:</strong> Keycloak, SCRUM</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Experiencia</h2>
+          <article class="entry">
+            <div class="entry-head"><h3>Desarrollador Full Stack Freelance</h3><span class="period">2025 — Actualidad</span></div>
+            <p class="org">Evolet Studio · Software en producción</p>
+            <ul>
+              <li>Desarrollé end-to-end una aplicación en producción para un salón de belleza; en sus primeros tres meses registró 90 clientes y más de 250 turnos.</li>
+              <li>Centraliza turnos, cobros, gastos, caja y estadísticas, con sincronización con Google Calendar.</li>
+            </ul>
+            <p class="project-links"><a href="https://sgen-mu.vercel.app/">Demo: sgen-mu.vercel.app</a> · <a href="https://github.com/EmmaDavezac/SGEN">Código: github.com/EmmaDavezac/SGEN</a></p>
+          </article>
+          <article class="entry">
+            <div class="entry-head"><h3>Desarrollador Full Stack — Práctica Profesional Supervisada</h3><span class="period">Dic. 2026 — Actualidad</span></div>
+            <p class="org">UTN FRCU · Obispado de Gualeguaychú</p>
+            <ul>
+              <li>Participo en el desarrollo de una aplicación web para centralizar decretos, licencias y archivos pastorales.</li>
+              <li>El proyecto contempla la gestión digital de licencias y credenciales verificables con Angular y Spring Boot.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <div class="entry-head"><h3>Desarrollador frontend</h3><span class="period">2026 — Actualidad</span></div>
+            <p class="org">GIBD · UTN FRCU</p>
+            <ul>
+              <li>Desarrollo la web institucional del grupo con React y Supabase para organizar publicaciones, noticias y demostradores.</li>
+            </ul>
+          </article>
+        </section>
+        <section>
+          <h2>Proyecto destacado</h2>
+          <article class="project">
+            <div class="entry-head"><h3>SGA — Sistema de Gestión de Operaciones Aduaneras</h3><span class="period">2025–2026 · Finalizado</span></div>
+            <p>Proyecto de graduación para una empresa de comercio exterior. La plataforma reemplaza planillas y centraliza operaciones, clientes, documentos, vencimientos y permisos. Diseñado para una empresa con unas 100 operaciones mensuales y 74 clientes.</p>
+            <p class="stack">Python · Django · React · MySQL · Docker Compose</p>
+            <p class="project-links"><a href="https://sistema-gestion-aduanera-sga.vercel.app">Demo</a> · <a href="https://github.com/EmmaDavezac/Sistema-Gestion-Aduanera-SGA">Código</a></p>
+          </article>
+        </section>
+        <p class="footer">Emmanuel Davezac · CV · 1/2</p>
+      </section>
+
+      <section class="sheet">
+        <header class="header">
+          <h1>Proyectos y experiencia anterior</h1>
+          <p class="headline">Selección general para oportunidades Full Stack</p>
+        </header>
+        <article class="project">
+          <div class="entry-head"><h3>Vincula Up — Plataforma de vinculación de oficios</h3><span class="period">2026 · En desarrollo</span></div>
+          <p>Participo en el desarrollo full stack de una plataforma respaldada por la Universidad Popular de Concepción del Uruguay, institución que forma a los profesionales. Admitirá únicamente profesionales con identidad y habilidades verificadas; incluye microservicios, BFF, autenticación centralizada y gestión de turnos.</p>
+          <p class="stack">Java · Spring Boot · Angular · PostgreSQL · Keycloak · Docker</p>
+          <p class="project-links"><a href="https://serifa-psi.vercel.app/">Maqueta</a> · <a href="https://github.com/EmmaDavezac/Vincula-UP">Código</a></p>
+        </article>
+
+        <section>
+          <h2>Experiencia anterior</h2>
+          <article class="entry">
+            <div class="entry-head"><h3>Becario investigador — NLP y bases de datos</h3><span class="period">2023 — 2025</span></div>
+            <p class="org">GIBD · UTN FRCU</p>
+            <ul><li>Desarrollo en Python y entrenamiento de modelos neuronales enfocados en procesamiento de lenguaje natural; elaboración de informes técnicos y artículos científicos.</li></ul>
+          </article>
+          <article class="entry">
+            <div class="entry-head"><h3>Becario — Soporte técnico y laboratorios</h3><span class="period">2019 — 2023</span></div>
+            <p class="org">UTN FRCU · LISI/LIBD</p>
+            <ul><li>Soporte a usuarios, instalación y mantenimiento de Windows/Linux, equipos e infraestructura de red.</li></ul>
+          </article>
+        </section>
+
+        <section>
+          <h2>Educación</h2>
+          <div class="education">
+            <div><h3>Analista Universitario en Sistemas de Información</h3><p>UTN FRCU · Título obtenido, febrero de 2026</p></div>
+            <div><h3>Ingeniería en Sistemas de Información</h3><p>UTN FRCU · Cursado completo, 2026</p></div>
+            <div><h3>Tecnicatura en Electrónica</h3><p>EET N.º 44 Dr. Luis F. Leloir · 2016</p></div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Formación complementaria</h2>
+          <div class="compact-list">
+            <p><strong>Python</strong> · freeCodeCamp, 2026</p>
+            <p><strong>Angular y Spring Boot</strong> · UTN, 2026</p>
+            <p><strong>Full Stack Java</strong> · Codo a Codo 4.0, 2024</p>
+            <p><strong>Full Stack Python</strong> · Codo a Codo 4.0, 2023</p>
+            <p><strong>Diplomatura en Programación .NET</strong> · UTN FRRE, 2023</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Inglés</h2>
+          <p>Inglés: intermedio; comprensión lectora y conversación fluida.</p>
+        </section>
+        <p class="footer">Emmanuel Davezac · CV · 2/2</p>
+      </section>
+    </div>
+
+    <div class="cv cv-en">
+      <section class="sheet">
+        <header class="header">
+          <div class="header-main">
+            <div class="identity">
+              <h1>Emmanuel Davezac</h1>
+              <p class="headline">Full Stack Developer</p>
+              <p class="availability">Full-time · Remote or on-site</p>
+              <div class="contact">
+                <span>Concepción del Uruguay, Entre Ríos, Argentina</span>
+                <a href="mailto:soyemmanueldavezac@gmail.com">soyemmanueldavezac@gmail.com</a>
+                <span>+54 3438 471858</span>
+                <a href="https://linkedin.com/in/emmanueldavezac">linkedin.com/in/emmanueldavezac</a>
+                <a href="https://github.com/EmmaDavezac">github.com/EmmaDavezac</a>
+              </div>
+            </div>
+            <div class="qr-block">
+              <img class="qr" src="../public/cv-portfolio-qr-en.png" alt="QR code to Emmanuel Davezac’s English portfolio" />
+              <p class="qr-label">Portfolio</p>
+            </div>
+          </div>
+        </header>
+
+        <section>
+          <h2>Professional profile</h2>
+          <p class="profile">University Analyst in Information Systems from UTN FRCU; completed the coursework for Information Systems Engineering. Full Stack Developer experienced in applications for foreign trade, business management, and institutional platforms. Contributed from analysis and development through production, including an application now used by a real business.</p>
+        </section>
+
+        <section>
+          <h2>Technical skills</h2>
+          <div class="skills">
+            <p class="skill"><strong>Frontend:</strong> React, Angular, Next.js</p>
+            <p class="skill"><strong>Backend:</strong> Python, Django, Java, Spring Boot, FastAPI, Flask, .NET</p>
+            <p class="skill"><strong>Data:</strong> PostgreSQL, MySQL, SQL Server, Supabase</p>
+            <p class="skill"><strong>DevOps:</strong> Docker, CI/CD, Linux, Vercel, Render</p>
+            <p class="skill"><strong>Tools and methods:</strong> Keycloak, SCRUM</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Experience</h2>
+          <article class="entry">
+            <div class="entry-head"><h3>Freelance Full Stack Developer</h3><span class="period">2025 — Present</span></div>
+            <p class="org">Evolet Studio · Production software</p>
+            <ul>
+              <li>Built an end-to-end production application for a beauty salon; it recorded 90 clients and more than 250 appointments in its first three months.</li>
+              <li>Centralizes appointments, payments, expenses, cash flow, and analytics, with Google Calendar synchronization.</li>
+            </ul>
+            <p class="project-links"><a href="https://sgen-mu.vercel.app/">Demo: sgen-mu.vercel.app</a> · <a href="https://github.com/EmmaDavezac/SGEN">Code: github.com/EmmaDavezac/SGEN</a></p>
+          </article>
+          <article class="entry">
+            <div class="entry-head"><h3>Full Stack Developer — Supervised Professional Internship</h3><span class="period">Dec 2026 — Present</span></div>
+            <p class="org">UTN FRCU · Diocese of Gualeguaychú</p>
+            <ul>
+              <li>Contributing to a web application to centralize pastoral decrees, licenses, and records.</li>
+              <li>The project includes digital license workflows and verifiable credentials with Angular and Spring Boot.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <div class="entry-head"><h3>Frontend Developer</h3><span class="period">2026 — Present</span></div>
+            <p class="org">GIBD · UTN FRCU</p>
+            <ul>
+              <li>Develop the research group’s website with React and Supabase to organize publications, news, and research demos.</li>
+            </ul>
+          </article>
+        </section>
+        <section>
+          <h2>Selected project</h2>
+          <article class="project">
+            <div class="entry-head"><h3>SGA — Customs Operations Management System</h3><span class="period">2025–2026 · Completed</span></div>
+            <p>Graduation project for a foreign trade company. The platform replaces spreadsheets and centralizes operations, clients, documents, deadlines, and permissions. Designed for a company with around 100 monthly operations and 74 clients.</p>
+            <p class="stack">Python · Django · React · MySQL · Docker Compose</p>
+            <p class="project-links"><a href="https://sistema-gestion-aduanera-sga.vercel.app">Demo</a> · <a href="https://github.com/EmmaDavezac/Sistema-Gestion-Aduanera-SGA">Code</a></p>
+          </article>
+        </section>
+        <p class="footer">Emmanuel Davezac · Resume · 1/2</p>
+      </section>
+
+      <section class="sheet">
+        <header class="header">
+          <h1>Projects and earlier experience</h1>
+          <p class="headline">General selection for Full Stack opportunities</p>
+        </header>
+        <article class="project">
+          <div class="entry-head"><h3>Vincula Up — Skilled Trades Connection Platform</h3><span class="period">2026 · In development</span></div>
+          <p>Contributing to the full-stack development of a platform backed by the Universidad Popular de Concepción del Uruguay, the institution that trains the professionals. It will admit only professionals with verified identities and skills; it includes microservices, BFFs, centralized authentication, and appointment management.</p>
+          <p class="stack">Java · Spring Boot · Angular · PostgreSQL · Keycloak · Docker</p>
+          <p class="project-links"><a href="https://serifa-psi.vercel.app/">Mockup</a> · <a href="https://github.com/EmmaDavezac/Vincula-UP">Code</a></p>
+        </article>
+
+        <section>
+          <h2>Earlier experience</h2>
+          <article class="entry">
+            <div class="entry-head"><h3>Research Fellow — NLP &amp; Databases</h3><span class="period">2023 — 2025</span></div>
+            <p class="org">GIBD · UTN FRCU</p>
+            <ul><li>Python development and neural model training focused on Natural Language Processing; prepared technical reports and scientific articles.</li></ul>
+          </article>
+          <article class="entry">
+            <div class="entry-head"><h3>Technical Support &amp; Lab Fellow</h3><span class="period">2019 — 2023</span></div>
+            <p class="org">UTN FRCU · LISI/LIBD</p>
+            <ul><li>Provided user support and maintained Windows/Linux systems, hardware, and network infrastructure.</li></ul>
+          </article>
+        </section>
+
+        <section>
+          <h2>Education</h2>
+          <div class="education">
+            <div><h3>University Analyst in Information Systems</h3><p>UTN FRCU · Degree awarded, February 2026</p></div>
+            <div><h3>Information Systems Engineering</h3><p>UTN FRCU · Coursework completed, 2026</p></div>
+            <div><h3>Electronics Technician</h3><p>EET No. 44 Dr. Luis F. Leloir · 2016</p></div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Additional training</h2>
+          <div class="compact-list">
+            <p><strong>Python</strong> · freeCodeCamp, 2026</p>
+            <p><strong>Angular and Spring Boot</strong> · UTN, 2026</p>
+            <p><strong>Full Stack Java</strong> · Codo a Codo 4.0, 2024</p>
+            <p><strong>Full Stack Python</strong> · Codo a Codo 4.0, 2023</p>
+            <p><strong>University Diploma in .NET Programming</strong> · UTN FRRE, 2023</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Languages</h2>
+          <p>Spanish: native · English: intermediate; reading comprehension and fluent conversation.</p>
+        </section>
+        <p class="footer">Emmanuel Davezac · Resume · 2/2</p>
+      </section>
+    </div>
+  </body>
+</html>

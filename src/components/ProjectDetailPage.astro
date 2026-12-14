@@ -17,6 +17,7 @@ interface Props {
 
 const { project, lang = "es" } = Astro.props;
 const copy = portfolioCopy;
+const shareImage = project.images[0] ?? "/og-cover.png";
 
 const statusClasses = {
   emerald: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
@@ -44,7 +45,7 @@ const projectSchema = {
   description: project.summary[lang],
   datePublished: project.year[lang],
   url: projectUrl,
-  image: `https://portfolio-emmanuel-davezac.vercel.app${project.images[0]}`,
+  image: `https://portfolio-emmanuel-davezac.vercel.app${shareImage}`,
   author: {
     "@type": "Person",
     name: "Emmanuel Davezac",
@@ -97,7 +98,7 @@ if (project.images[0]) {
     <meta property="og:url" content={projectUrl} />
     <meta
       property="og:image"
-      content={`https://portfolio-emmanuel-davezac.vercel.app${project.images[0]}`}
+      content={`https://portfolio-emmanuel-davezac.vercel.app${shareImage}`}
     />
     <meta property="og:image:width" content={String(ogImageWidth)} />
     <meta property="og:image:height" content={String(ogImageHeight)} />
@@ -109,7 +110,7 @@ if (project.images[0]) {
     <meta name="twitter:description" content={project.summary[lang]} />
     <meta
       name="twitter:image"
-      content={`https://portfolio-emmanuel-davezac.vercel.app${project.images[0]}`}
+      content={`https://portfolio-emmanuel-davezac.vercel.app${shareImage}`}
     />
     <meta name="twitter:image:alt" content={project.name[lang]} />
     <link rel="canonical" href={projectUrl} />
@@ -145,10 +146,13 @@ if (project.images[0]) {
       </a>
 
       <section class="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-        <div class="overflow-hidden rounded-lg border border-line bg-surface2">
+        <div class="overflow-hidden rounded-lg bg-surface2">
           <ProjectCarousel
             projectName={project.carouselName}
-            totalImages={project.images.length}
+            images={project.images}
+            videoEmbedUrl={project.videoEmbedUrl}
+            videoPosterUrl={project.videoPosterUrl}
+            videoLinkUrl={project.demo}
             alt={project.name.es}
             altEn={project.name.en}
             lang={lang}
@@ -204,14 +208,14 @@ if (project.images[0]) {
             class="mt-6 text-base leading-relaxed text-slate-400 sm:text-lg sm:min-h-[5.25rem]"
           >{project.summary[lang]}</p>
 
-          <div class="mt-8 flex flex-wrap gap-3">
-            {project.demo && project.demoLabel && (
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            {project.demo && project.demoLabel && !project.videoEmbedUrl && (
               <a
                 href={project.demo}
                 target="_blank"
                 rel="noopener"
                 class:list={[
-                  "inline-flex items-center justify-center gap-2 rounded-md border border-amber/60 bg-amber/10 py-2.5 text-sm font-medium text-amber transition-colors hover:bg-amber hover:text-slate-950",
+                  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-amber/60 bg-amber/10 py-2.5 text-sm font-medium text-amber transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber hover:text-slate-950",
                   project.slug === "vincula-up" ? "w-[7.5rem]" : "w-[6.75rem]",
                 ]}
               >
@@ -228,7 +232,7 @@ if (project.images[0]) {
                 href={project.code}
                 target="_blank"
                 rel="noopener"
-                class="inline-flex w-[6.75rem] items-center justify-center gap-2 rounded-md border border-slate-600 bg-surface2 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-slate-400 hover:text-white"
+                class="inline-flex w-[6.75rem] cursor-pointer items-center justify-center gap-2 rounded-md border border-slate-600 bg-surface2 py-2.5 text-sm font-medium text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-400 hover:text-white"
               >
                 <Github size={16} class="shrink-0" />
                 <span
@@ -283,6 +287,28 @@ if (project.images[0]) {
             class="mt-4 leading-relaxed text-slate-400 md:min-h-[6.5rem]"
           >{project.solution[lang]}</p>
         </article>
+        {project.outcome && (
+          <article class="rounded-lg border border-line bg-surface p-6 sm:p-7 flex flex-col md:col-span-2">
+            <p
+              data-i18n
+              data-es={copy.projectDetail.outcomeEyebrow.es}
+              data-en={copy.projectDetail.outcomeEyebrow.en}
+              class="mb-3 font-mono text-xs text-amber"
+            >{copy.projectDetail.outcomeEyebrow[lang]}</p>
+            <h2
+              data-i18n
+              data-es={copy.projectDetail.outcomeHeading.es}
+              data-en={copy.projectDetail.outcomeHeading.en}
+              class="font-display text-xl font-semibold text-slate-100"
+            >{copy.projectDetail.outcomeHeading[lang]}</h2>
+            <p
+              data-i18n
+              data-es={project.outcome.es}
+              data-en={project.outcome.en}
+              class="mt-4 leading-relaxed text-slate-400"
+            >{project.outcome[lang]}</p>
+          </article>
+        )}
       </section>
 
       <section class="mt-16 grid gap-12 lg:grid-cols-[1fr_0.45fr]">

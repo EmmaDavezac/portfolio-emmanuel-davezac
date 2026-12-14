@@ -30,9 +30,12 @@ export interface ProjectData {
   summary: LocalizedText;
   challenge: LocalizedText;
   solution: LocalizedText;
+  outcome?: LocalizedText;
   features: LocalizedList;
   technologies: string[];
   images: string[];
+  videoEmbedUrl?: string;
+  videoPosterUrl?: string;
   demo?: string;
   code?: string;
 }
@@ -43,13 +46,13 @@ export const projects: ProjectData[] = [
     shortName: { es: "SGA", en: "SGA" },
     carouselName: "sga",
     featured: true,
-    categories: ["fullstack", "academico"],
+    categories: ["destacados", "fullstack", "academico"],
     contextSection: "educacion",
     name: {
       es: "SGA — Sistema de Gestión de Operaciones Aduaneras",
       en: "SGA — Customs Operations Management System",
     },
-    year: { es: "2025", en: "2025" },
+    year: { es: "2025–2026", en: "2025–2026" },
     status: { es: "Finalizado", en: "Completed" },
     statusTone: "emerald",
     demoLabel: { es: "Demo", en: "Demo" },
@@ -66,16 +69,16 @@ export const projects: ProjectData[] = [
       en: "Full Stack web platform built for a real foreign trade company managing around 100 monthly operations and more than 74 clients. It centralizes operations, deadlines, secure authentication, and role-based permissions.",
     },
     summary: {
-      es: "Plataforma web Full Stack desarrollada para una empresa real de comercio exterior. Centraliza operaciones, clientes y vencimientos que antes se administraban con planillas.",
-      en: "Full Stack web platform developed for a real foreign trade company. It centralizes operations, clients, and deadlines that were previously managed in manual spreadsheets.",
+      es: "Proyecto de graduación presentado y defendido en febrero de 2026. Plataforma web Full Stack para una empresa real de comercio exterior que centraliza operaciones, clientes y vencimientos antes gestionados con planillas.",
+      en: "Graduation project presented and defended in February 2026. Full Stack web platform for a real foreign trade company, centralizing operations, clients, and deadlines previously managed in spreadsheets.",
     },
     challenge: {
       es: "La empresa gestionaba aproximadamente 100 operaciones mensuales y más de 74 clientes mediante planillas manuales. Necesitaba conservar trazabilidad, centralizar vencimientos y definir permisos por rol.",
       en: "The company handled roughly 100 monthly operations and over 74 clients using manual spreadsheets. It needed full traceability, centralized deadline tracking, and clear role-based permissions.",
     },
     solution: {
-      es: "Desarrollé una aplicación centralizada con autenticación segura, alertas automáticas por vencimientos, gestión documental y control de acceso por perfiles.",
-      en: "I built a centralized web application featuring secure authentication, automated deadline alerts, document management, and profile-based access control.",
+      es: "La solución separa una API construida con Django REST Framework de una interfaz React. Integra autenticación con JWT y CAPTCHA, permisos por rol, gestión documental y alertas automáticas de vencimientos.",
+      en: "The solution separates a Django REST Framework API from a React interface. It combines JWT and CAPTCHA authentication, role-based permissions, document management, and automated deadline alerts.",
     },
     features: {
       es: [
@@ -93,7 +96,11 @@ export const projects: ProjectData[] = [
         "Containerized Docker deployment",
       ],
     },
-    technologies: ["Python", "Django", "React", "JWT + CAPTCHA", "Docker"],
+    technologies: ["Python", "Django REST Framework", "React 19", "MySQL", "JWT", "CAPTCHA", "Docker Compose"],
+    outcome: {
+      es: "El proyecto entregó una plataforma que reúne operaciones, clientes, documentos y alertas en un mismo sistema, planteada para el contexto de una empresa con unas 100 operaciones mensuales y más de 74 clientes.",
+      en: "The project delivered a platform that brings operations, clients, documents, and alerts into one system, designed for a company handling around 100 operations per month and more than 74 clients.",
+    },
     images: Array.from({ length: 6 }, (_, index) => `/projects/sga-${index + 1}.webp`),
     demo: "https://sistema-gestion-aduanera-sga.vercel.app",
     code: "https://github.com/EmmaDavezac/Sistema-Gestion-Aduanera-SGA",
@@ -102,13 +109,13 @@ export const projects: ProjectData[] = [
     slug: "evolet-nails",
     shortName: { es: "Evolet Studio", en: "Evolet Studio" },
     carouselName: "evolet-nails",
-    categories: ["fullstack", "freelance"],
+    categories: ["destacados", "fullstack", "freelance"],
     contextSection: "experiencia",
     name: {
       es: "Evolet Studio — Sistema de Gestión",
       en: "Evolet Studio — Management System",
     },
-    year: { es: "2025", en: "2025" },
+    year: { es: "2025 — Actualidad", en: "2025 — Present" },
     status: { es: "En producción", en: "In production" },
     statusTone: "cyan",
     demoLabel: { es: "Demo", en: "Demo" },
@@ -133,8 +140,12 @@ export const projects: ProjectData[] = [
       en: "Replacing a manual workflow managed with paper and WhatsApp without adding operational friction or relying on dedicated desktop hardware.",
     },
     solution: {
-      es: "Desarrollé una PWA progresiva con registro centralizado, métricas de negocio y una interfaz preparada para uso diario móvil.",
-      en: "I developed a progressive web app with centralized records, real-time business metrics, and an interface tailored for daily mobile use.",
+      es: "Implementé una PWA con React y Supabase para facilitar el uso desde el móvil. La solución centraliza los registros, aplica control de acceso por roles y sincroniza turnos con Google Calendar.",
+      en: "I built a React and Supabase PWA to support mobile use. It centralizes records, applies role-based access control, and syncs appointments with Google Calendar.",
+    },
+    outcome: {
+      es: "La PWA está en producción y se utiliza en la operación diaria del salón para gestionar turnos, cobros, gastos, caja y estadísticas.",
+      en: "The PWA is in production and used in the salon’s day-to-day operations to manage appointments, payments, expenses, cash flow, and analytics.",
     },
     features: {
       es: [
@@ -161,7 +172,7 @@ export const projects: ProjectData[] = [
     slug: "vincula-up",
     shortName: { es: "Vincula Up", en: "Vincula Up" },
     carouselName: "vincula-up",
-    categories: ["fullstack", "academico"],
+    categories: ["destacados", "fullstack", "academico"],
     contextSection: "educacion",
     name: {
       es: "Vincula Up — Plataforma de vinculación de oficios",
@@ -220,7 +231,7 @@ export const projects: ProjectData[] = [
     slug: "secure-campus",
     shortName: { es: "Secure Campus IA", en: "Secure Campus AI" },
     carouselName: "secure-campus",
-    categories: ["seguridad", "fullstack", "academico"],
+    categories: ["complementarios", "seguridad", "fullstack", "academico"],
     contextSection: "educacion",
     name: {
       es: "Secure Campus IA",
@@ -279,39 +290,39 @@ export const projects: ProjectData[] = [
     slug: "gibd",
     shortName: { es: "GIBD", en: "GIBD" },
     carouselName: "gibd",
-    categories: ["fullstack", "academico"],
+    categories: ["complementarios", "fullstack", "academico"],
     contextSection: "experiencia",
     name: {
-      es: "GIBD — Grupo de Investigación en Bases de Datos",
+      es: "Web institucional del GIBD",
       en: "GIBD — Database Research Group Platform",
     },
-    year: { es: "2023 — Actualidad", en: "2023 — Present" },
+    year: { es: "2026 — Actualidad", en: "2026 — Present" },
     status: { es: "En producción", en: "In production" },
     statusTone: "cyan",
     demoLabel: { es: "Demo", en: "Demo" },
     category: {
-      es: "Académico · Investigación",
-      en: "Academic · Research",
+      es: "Desarrollo frontend · Investigación",
+      en: "Frontend Development · Research",
     },
     origin: {
-      es: "Investigador — GIBD",
-      en: "Researcher — GIBD",
+      es: "Desarrollador frontend — GIBD (UTN FRCU)",
+      en: "Frontend Developer — GIBD (UTN FRCU)",
     },
     cardDescription: {
-      es: "Plataforma web que unifica toda la información del grupo de investigación en bases de datos: publicación y gestión de papers científicos, noticias sobre investigaciones, y demostración interactiva de los modelos y prototipos desarrollados por el grupo.",
-      en: "Web platform unifying all information for the database research group: publishing and managing scientific papers, sharing research news, and providing interactive demonstrations of the models and prototypes developed by the team.",
+      es: "Desarrollo frontend de la plataforma institucional del grupo, que reúne publicaciones científicas, noticias, perfiles de integrantes y demostradores de investigación.",
+      en: "Frontend development for the group's institutional platform, bringing together scientific publications, news, member profiles, and research demos.",
     },
     summary: {
-      es: "Plataforma institucional que reúne publicaciones, noticias y demostradores interactivos del grupo de investigación.",
-      en: "Institutional platform bringing together scientific publications, research news, and interactive demonstrations from the research group.",
+      es: "Plataforma web institucional del Grupo de Investigación en Bases de Datos de UTN FRCU.",
+      en: "Institutional website for UTN FRCU's Database Research Group.",
     },
     challenge: {
       es: "Unificar información científica distribuida y facilitar la publicación y exploración de trabajos, modelos y prototipos.",
       en: "Unifying scattered scientific output and making it easy to publish and explore academic papers, data models, and working prototypes.",
     },
     solution: {
-      es: "Desarrollé una plataforma administrativa y pública con gestión de contenido científico y demostraciones interactivas.",
-      en: "I built both a public showcase and an administrative platform supporting scientific content management and interactive model demos.",
+      es: "Desarrollé el frontend de la plataforma institucional del grupo para presentar contenido científico y demostradores interactivos.",
+      en: "I developed the frontend for the group's institutional platform, presenting scientific content and interactive model demos.",
     },
     features: {
       es: [
@@ -338,7 +349,7 @@ export const projects: ProjectData[] = [
     slug: "indi-ar",
     shortName: { es: "IndiAR", en: "IndiAR" },
     carouselName: "indi-ar",
-    categories: ["fullstack", "academico"],
+    categories: ["complementarios", "fullstack", "academico"],
     contextSection: "certificaciones",
     name: {
       es: "IndiAR — Tienda de Videojuegos Indie",
@@ -395,7 +406,7 @@ export const projects: ProjectData[] = [
     slug: "e-library",
     shortName: { es: "E-Library", en: "E-Library" },
     carouselName: "E-Library",
-    categories: ["academico", "escritorio"],
+    categories: ["complementarios", "academico", "escritorio"],
     contextSection: "educacion",
     name: {
       es: "E-Library — Sistema de Gestión de Préstamos",
@@ -444,9 +455,187 @@ export const projects: ProjectData[] = [
         "Overdue loan reports",
       ],
     },
-    technologies: ["C#", ".NET", "WinForms", "SQL Server"],
+    technologies: ["C#", ".NET", "WinForms", "SQL Server", "Open Library API"],
     images: ["/projects/E-Library-1.webp", "/projects/E-Library-2.webp"],
     code: "https://github.com/EmmaDavezac/E-Library",
+  },
+  {
+    slug: "sistema-recomendador",
+    shortName: { es: "Sistema Recomendador", en: "Recommendation System" },
+    carouselName: "Sistema Recomendador",
+    categories: ["complementarios", "academico", "datos"],
+    contextSection: "educacion",
+    name: {
+      es: "Sistema Recomendador — Ciencia de Datos",
+      en: "Recommendation System — Data Science",
+    },
+    year: { es: "2026", en: "2026" },
+    status: { es: "En desarrollo", en: "In development" },
+    statusTone: "amber",
+    category: {
+      es: "Datos · Ciencia de Datos",
+      en: "Data · Data Science",
+    },
+    origin: {
+      es: "Proyecto final de Ciencia de Datos — UTN FRCU",
+      en: "Data Science capstone project — UTN FRCU",
+    },
+    cardDescription: {
+      es: "Sistema de recomendación en desarrollo, basado en filtrado colaborativo y realizado como proyecto final de Ciencia de Datos. Incluye una API para consultar recomendaciones.",
+      en: "Recommendation system in development, based on collaborative filtering and built as a Data Science capstone project. Includes an API for retrieving recommendations.",
+    },
+    summary: {
+      es: "Proyecto académico en desarrollo que aplica CRISP-DM e integra una API de recomendaciones.",
+      en: "Academic project in development applying CRISP-DM and exposing recommendations through an API.",
+    },
+    challenge: {
+      es: "Aplicar un proceso de ciencia de datos a la construcción de recomendaciones personalizadas.",
+      en: "Applying a data science process to build personalized recommendations.",
+    },
+    solution: {
+      es: "Implementé un flujo de trabajo basado en CRISP-DM y una API con FastAPI para servir recomendaciones.",
+      en: "I implemented a CRISP-DM-based workflow and a FastAPI service to provide recommendations.",
+    },
+    features: {
+      es: [
+        "Filtrado colaborativo",
+        "Metodología CRISP-DM",
+        "API de recomendaciones con FastAPI",
+        "Procesamiento de datos con Pandas",
+        "Modelado con Scikit-learn",
+      ],
+      en: [
+        "Collaborative filtering",
+        "CRISP-DM methodology",
+        "Recommendation API built with FastAPI",
+        "Data processing with Pandas",
+        "Modeling with Scikit-learn",
+      ],
+    },
+    technologies: ["Python", "FastAPI", "SQLite", "Pandas", "Scikit-learn", "Jupyter"],
+    images: ["/projects/recommendation-system.svg"],
+    code: "https://github.com/EmmaDavezac/Sistema-Recomendador-Ciencia-De-Datos",
+  },
+  {
+    slug: "rpa-turismocity",
+    shortName: { es: "RPA TurismoCity", en: "RPA TurismoCity" },
+    carouselName: "RPA TurismoCity",
+    categories: ["complementarios", "academico", "automatizacion"],
+    contextSection: "educacion",
+    name: {
+      es: "RPA TurismoCity — Búsqueda automatizada de vuelos",
+      en: "RPA TurismoCity — Automated Flight Search",
+    },
+    year: { es: "2025", en: "2025" },
+    status: { es: "Finalizado", en: "Completed" },
+    statusTone: "emerald",
+    category: {
+      es: "Automatización · RPA",
+      en: "Automation · RPA",
+    },
+    origin: {
+      es: "Trabajo práctico universitario de RPA",
+      en: "University RPA course project",
+    },
+    cardDescription: {
+      es: "Proyecto grupal de RPA que automatiza la búsqueda de vuelos en TurismoCity y envía una captura de los resultados a Discord.",
+      en: "Team RPA project that automates flight searches on TurismoCity and sends a screenshot of the results to Discord.",
+    },
+    summary: {
+      es: "Bot con TagUI y Python que busca vuelos y comparte los resultados en Discord.",
+      en: "TagUI and Python bot that searches for flights and shares the results on Discord.",
+    },
+    challenge: {
+      es: "Automatizar la búsqueda de vuelos económicos y facilitar el acceso a sus resultados.",
+      en: "Automating the search for low-cost flights and making results easy to access.",
+    },
+    solution: {
+      es: "El bot completa origen y destino en TurismoCity, busca vuelos, captura la página de resultados y la envía a Discord mediante un webhook.",
+      en: "The bot enters an origin and destination on TurismoCity, searches for flights, captures the results page, and sends it to Discord through a webhook.",
+    },
+    features: {
+      es: [
+        "Búsqueda automatizada de vuelos",
+        "Automatización web con TagUI",
+        "Integración con Python",
+        "Envío de resultados a Discord",
+      ],
+      en: [
+        "Automated flight search",
+        "Web automation with TagUI",
+        "Python integration",
+        "Results delivered to Discord",
+      ],
+    },
+    technologies: ["TagUI", "Python", "Discord Webhooks"],
+    images: [],
+    videoEmbedUrl: "https://drive.google.com/file/d/1Qb7A0wS_TsMIUit5D3BKSs_kQbrlzku8/preview",
+    videoPosterUrl: "https://drive.google.com/thumbnail?id=1Qb7A0wS_TsMIUit5D3BKSs_kQbrlzku8&sz=w1280",
+    demoLabel: { es: "Ver video", en: "Watch video" },
+    demo: "https://drive.google.com/file/d/1Qb7A0wS_TsMIUit5D3BKSs_kQbrlzku8/view",
+    code: "https://github.com/EmmaDavezac/frcu-tagui/tree/main/projects/2025/TagUI/team%2010",
+  },
+  {
+    slug: "monitoreo-planta-iot",
+    shortName: { es: "Monitoreo de planta IoT", en: "IoT Plant Monitoring" },
+    carouselName: "monitoreo-planta-iot",
+    categories: ["complementarios"],
+    contextSection: "educacion",
+    name: {
+      es: "Sistema de Monitoreo de Planta IoT",
+      en: "IoT Plant Monitoring System",
+    },
+    year: { es: "2025", en: "2025" },
+    status: { es: "Finalizado", en: "Completed" },
+    statusTone: "emerald",
+    category: {
+      es: "IoT · Automatización",
+      en: "IoT · Automation",
+    },
+    origin: {
+      es: "Trabajo práctico de Tecnologías para la Automatización",
+      en: "Automation Technologies course project",
+    },
+    cardDescription: {
+      es: "Proyecto grupal de monitoreo ambiental con ESP32 que mide temperatura, humedad e intensidad lumínica y envía alertas en tiempo real a Discord.",
+      en: "Team project for environmental monitoring with ESP32, measuring temperature, humidity, and light intensity and sending real-time alerts to Discord.",
+    },
+    summary: {
+      es: "Sistema IoT que vigila las condiciones ambientales de una planta y avisa cuando requieren intervención.",
+      en: "IoT system that monitors a plant's environmental conditions and alerts when they require intervention.",
+    },
+    challenge: {
+      es: "Mantener vigilancia automatizada sobre las condiciones ambientales de plantas sensibles y notificar situaciones adversas.",
+      en: "Providing automated monitoring of sensitive plants' environmental conditions and notifying users about adverse situations.",
+    },
+    solution: {
+      es: "El sistema usa un ESP32 con sensores DHT11/DHT22 y LDR, LEDs locales y un webhook HTTPS de Discord. Genera un único mensaje con las alertas de cada ciclo; no corrige automáticamente las condiciones.",
+      en: "The system uses an ESP32 with DHT11/DHT22 and LDR sensors, local LEDs, and an HTTPS Discord webhook. It groups each cycle's alerts into one message and does not automatically correct conditions.",
+    },
+    features: {
+      es: [
+        "Lectura de temperatura y humedad",
+        "Medición de intensidad lumínica",
+        "Indicadores LED",
+        "Alertas remotas a Discord",
+      ],
+      en: [
+        "Temperature and humidity readings",
+        "Light level measurement",
+        "LED indicators",
+        "Remote Discord alerts",
+      ],
+    },
+    technologies: ["ESP32", "Arduino", "C++"],
+    images: [
+      "/projects/portada-monitoreo-planta.webp",
+      "/projects/circuito-monitoreo-planta.webp",
+    ],
+    videoEmbedUrl: "https://www.youtube-nocookie.com/embed/BPcWUMO_6Ww?playsinline=1&rel=0",
+    videoPosterUrl: "https://img.youtube.com/vi/BPcWUMO_6Ww/hqdefault.jpg",
+    demoLabel: { es: "Video", en: "Video" },
+    demo: "https://youtu.be/BPcWUMO_6Ww",
+    code: "https://github.com/EmmaDavezac/Automatizacion-Sistema-de-monitoreo-de-planta",
   },
 ];
 

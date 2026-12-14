@@ -15,10 +15,7 @@ for (const project of projects) {
 }
 
 const experienceTagAliases: Record<string, string[]> = {
-  Pandas: ["gibd"],
-  NumPy: ["gibd"],
-  "Scikit-learn": ["gibd"],
-  Python: ["sga", "indi-ar", "gibd"],
+  Python: ["sga", "indi-ar", "sistema-recomendador"],
 };
 
 export interface ChipTooltipLink {

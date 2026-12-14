@@ -147,4 +147,58 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://portfolio-emmanuel-davezac.vercel.app/proyectos/sistema-recomendador/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-emmanuel-davezac.vercel.app/proyectos/sistema-recomendador/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-emmanuel-davezac.vercel.app/en/proyectos/sistema-recomendador/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-emmanuel-davezac.vercel.app/proyectos/sistema-recomendador/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-emmanuel-davezac.vercel.app/en/proyectos/sistema-recomendador/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-emmanuel-davezac.vercel.app/proyectos/sistema-recomendador/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-emmanuel-davezac.vercel.app/en/proyectos/sistema-recomendador/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-emmanuel-davezac.vercel.app/proyectos/sistema-recomendador/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-emmanuel-davezac.vercel.app/proyectos/rpa-turismocity/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-emmanuel-davezac.vercel.app/proyectos/rpa-turismocity/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-emmanuel-davezac.vercel.app/en/proyectos/rpa-turismocity/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-emmanuel-davezac.vercel.app/proyectos/rpa-turismocity/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-emmanuel-davezac.vercel.app/en/proyectos/rpa-turismocity/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-emmanuel-davezac.vercel.app/proyectos/rpa-turismocity/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-emmanuel-davezac.vercel.app/en/proyectos/rpa-turismocity/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-emmanuel-davezac.vercel.app/proyectos/rpa-turismocity/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-emmanuel-davezac.vercel.app/proyectos/monitoreo-planta-iot/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-emmanuel-davezac.vercel.app/proyectos/monitoreo-planta-iot/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-emmanuel-davezac.vercel.app/en/proyectos/monitoreo-planta-iot/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-emmanuel-davezac.vercel.app/proyectos/monitoreo-planta-iot/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-emmanuel-davezac.vercel.app/en/proyectos/monitoreo-planta-iot/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-emmanuel-davezac.vercel.app/proyectos/monitoreo-planta-iot/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-emmanuel-davezac.vercel.app/en/proyectos/monitoreo-planta-iot/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-emmanuel-davezac.vercel.app/proyectos/monitoreo-planta-iot/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
