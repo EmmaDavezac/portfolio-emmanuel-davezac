@@ -316,7 +316,7 @@ const skillIcons = {
         <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-2">
             <div
-              class="flex flex-wrap items-center gap-2"
+              class="project-filter-list flex flex-wrap items-center gap-2"
               aria-label={copy.projectsSection.filtersAria[lang]}
               data-aria-es={copy.projectsSection.filtersAria.es}
               data-aria-en={copy.projectsSection.filtersAria.en}
@@ -813,7 +813,7 @@ const skillIcons = {
                   >
                     {card.description[lang]}
                   </p>
-                  <div class="flex flex-wrap gap-1.5 mt-auto min-h-[8.5rem] content-start">
+                  <div class="skill-chip-list flex flex-wrap gap-1.5 mt-auto min-h-[8.5rem] content-start">
                     {card.chips.map((chip) => {
                       const tip = getSkillChipTooltip(chip.projectSlugs);
                       return (
@@ -912,7 +912,7 @@ const skillIcons = {
                   class="mt-2 text-slate-400 text-sm"
                 >{item.detail[lang]}</p>
                 {item.relatedProjects.length > 0 && (
-                  <div class="mt-3 pt-3 border-t border-line/50 flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                  <div class="education-related-projects mt-3 pt-3 border-t border-line/50 flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
                     <span
                       data-i18n
                       data-es={copy.educationSection.relatedLabel.es}

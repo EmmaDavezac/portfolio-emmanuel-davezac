@@ -250,16 +250,16 @@ export const projects: ProjectData[] = [
       en: "Information Systems Engineering",
     },
     cardDescription: {
-      es: "Aplicación web con chat de IA construida con foco integral en seguridad informática: autenticación OAuth, firewall de aplicaciones web, defensa contra instrucciones maliciosas, cifrado de datos sensibles y auditoría.",
-      en: "Web application with an AI chat built with an end-to-end cybersecurity focus: OAuth authentication, web application firewall, defense against malicious prompt instructions, sensitive data encryption, and event auditing.",
+      es: "Aplicación web con chat de IA construida con foco integral en seguridad informática: autenticación OAuth, firewall de aplicaciones web, validación de entradas, cifrado de datos sensibles y auditoría.",
+      en: "Web application with an AI chat built with an end-to-end cybersecurity focus: OAuth authentication, web application firewall, input validation, sensitive data encryption, and event auditing.",
     },
     summary: {
       es: "Aplicación web con chat de inteligencia artificial diseñada con autenticación OAuth, defensa multicapa, auditoría y protección de datos sensibles.",
       en: "Web application featuring an AI chat designed with OAuth authentication, multi-layer defenses, security auditing, and sensitive data protection.",
     },
     challenge: {
-      es: "Integrar un asistente de inteligencia artificial sin exponer datos sensibles ni permitir instrucciones maliciosas, accesos indebidos o abuso de las APIs.",
-      en: "Integrating an AI assistant without exposing sensitive data or allowing malicious prompt instructions, unauthorized access, or API abuse.",
+      es: "Integrar un asistente de inteligencia artificial sin exponer datos sensibles ni permitir accesos indebidos o abuso de las APIs.",
+      en: "Integrating an AI assistant without exposing sensitive data or allowing unauthorized access or API abuse.",
     },
     solution: {
       es: "Implementé autenticación OAuth, firewall de aplicaciones web, validaciones multicapa, cifrado y registro de eventos de seguridad.",
@@ -269,14 +269,12 @@ export const projects: ProjectData[] = [
       es: [
         "Chat con inteligencia artificial",
         "Autenticación OAuth",
-        "Defensa contra instrucciones maliciosas",
         "Firewall de aplicaciones web",
         "Auditoría y cifrado",
       ],
       en: [
         "AI-powered chat assistant",
         "OAuth authentication",
-        "Malicious prompt defense",
         "Web application firewall",
         "Security auditing and encryption",
       ],

@@ -24,7 +24,7 @@ last_updated: 2026-12-12
 - Las afirmaciones de habilidades registran tecnologías usadas o mencionadas, no un nivel formal de dominio. No asignes niveles (junior/intermedio/avanzado) sin confirmación.
 - Prioriza habilidades respaldadas por una experiencia o proyecto descrito; no trates la lista de tecnologías como prueba de dominio avanzado.
 - Incluye cursos y certificaciones solo cuando el nombre, la institución y la finalización estén suficientemente claros. Excluye del CV las entradas que se indican como no verificadas.
-- Disponibilidad confirmada por el usuario el 12 de diciembre de 2026: jornada completa, modalidad remota o presencial. No afirmes movilidad propia; no está confirmada.
+- Disponibilidad confirmada por el usuario el 12 de diciembre de 2026: jornada completa.
 - Idioma confirmado para el portfolio y los CV actuales: inglés intermedio, con comprensión lectora y conversación fluida.
 
 ## Perfil Profesional
@@ -58,8 +58,8 @@ University Analyst in Information Systems (UTN FRCU, 2026), with Information Sys
 ### Seguridad Informática
 - **en_title:** Cybersecurity
 - **cv:** true
-- **items_es:** OAuth 2.0 / NextAuth / JWT, Web App Firewall (WAF), Prevención SQLi/XSS y OWASP Top 10, Row Level Security (RLS), Análisis estático (Semgrep), Defensa contra prompt injection, pgcrypto / pgaudit / bcrypt
-- **items_en:** OAuth 2.0 / NextAuth / JWT, Web App Firewall (WAF), SQLi/XSS & OWASP Top 10 Mitigation, Row Level Security (RLS), Static Analysis (Semgrep), Prompt Injection Defense, pgcrypto / pgaudit / bcrypt
+- **items_es:** OAuth 2.0 / NextAuth / JWT, Web App Firewall (WAF), Prevención SQLi/XSS y OWASP Top 10, Row Level Security (RLS), Análisis estático (Semgrep), pgcrypto / pgaudit / bcrypt
+- **items_en:** OAuth 2.0 / NextAuth / JWT, Web App Firewall (WAF), SQLi/XSS & OWASP Top 10 Mitigation, Row Level Security (RLS), Static Analysis (Semgrep), pgcrypto / pgaudit / bcrypt
 
 ### DevOps & Herramientas
 - **en_title:** DevOps & Tools
@@ -239,10 +239,10 @@ Esta lista orienta la selección, no obliga a incluir proyectos que no aporten a
 - **links_en:** Demo: https://utn-sec-info-2026.vercel.app | Code: https://github.com/EmmaDavezac/utn-sec-info-2026
 - **es:**
   - Aplicación web con chat de IA (Groq LLM) desarrollada en equipo con enfoque integral en ciberseguridad.
-  - Incorpora autenticación OAuth/OIDC con NextAuth, firewall de aplicaciones web (rate limiting y bloqueo de inyecciones), defensa multicapa contra prompt injection, cifrado de datos sensibles (pgcrypto) y auditoría (pgaudit).
+  - Incorpora autenticación OAuth/OIDC con NextAuth, firewall de aplicaciones web (rate limiting y bloqueo de inyecciones), validaciones, cifrado de datos sensibles (pgcrypto) y auditoría (pgaudit).
 - **en:**
   - AI-powered chat web application (Groq LLM) built in a team with an end-to-end cybersecurity focus.
-  - Features OAuth/OIDC authentication via NextAuth, a web application firewall (rate limiting and injection blocking), multi-layer prompt injection defense, sensitive data encryption (pgcrypto), and event auditing (pgaudit).
+  - Features OAuth/OIDC authentication via NextAuth, a web application firewall (rate limiting and injection blocking), input validation, sensitive data encryption (pgcrypto), and event auditing (pgaudit).
 
 ### Evolet Studio (SGEN) — Sistema de Gestión
 - **en_title:** Evolet Studio (SGEN) — Management System
@@ -490,10 +490,10 @@ Esta lista orienta la selección, no obliga a incluir proyectos que no aporten a
 ### Secure Campus IA — ficha completa
 - Período: 2026 — finalizado.
 - Contexto: trabajo práctico integrador universitario desarrollado en equipo.
-- Objetivo: integrar un asistente conversacional sin exponer datos sensibles ni permitir instrucciones maliciosas, accesos indebidos o abuso de API.
+- Objetivo: integrar un asistente conversacional sin exponer datos sensibles ni permitir accesos indebidos o abuso de API.
 - Solución: autenticación OAuth/OIDC, firewall de aplicación web, validaciones multicapa, cifrado, auditoría y controles específicos para IA.
-- Funcionalidades: chat con Groq LLM, NextAuth, rate limiting, bloqueo de inyecciones y bots, defensa contra prompt injection, pgcrypto, pgaudit y análisis estático.
-- Controles detallados documentados: JWT en cookies y permisos granulares; tres reglas WAF para rate limiting, bloqueo de bots/herramientas de pentesting e intentos de SQLi/XSS/path traversal; defensa contra prompt injection en siete capas (validación y sanitización de entrada, system prompt fijo, validación y sanitización de salida, logging y auditoría); RLS tras migración desde Neon a Supabase; consultas parametrizadas; cifrado AES-256 con pgcrypto para DNI e IP de auditoría.
+- Funcionalidades: chat con Groq LLM, NextAuth, rate limiting, bloqueo de inyecciones y bots, pgcrypto, pgaudit y análisis estático.
+- Controles detallados documentados: JWT en cookies y permisos granulares; tres reglas WAF para rate limiting, bloqueo de bots/herramientas de pentesting e intentos de SQLi/XSS/path traversal; validación y sanitización de entradas y salidas, logging y auditoría; RLS tras migración desde Neon a Supabase; consultas parametrizadas; cifrado AES-256 con pgcrypto para DNI e IP de auditoría.
 - Contexto de equipo: trabajo práctico integrador de Seguridad en Sistemas de Información, realizado por un equipo de tres; el CV anterior lo identifica como Grupo DDV.
 - Stack: React, Tailwind CSS, Next.js, TypeScript, Supabase/PostgreSQL, NextAuth y Groq API.
 - Demo: https://utn-sec-info-2026.vercel.app
@@ -563,8 +563,8 @@ Esta lista orienta la selección, no obliga a incluir proyectos que no aporten a
 
 - **languages_es:** Español (nativo), Inglés (intermedio; comprensión lectora y conversación fluida)
 - **languages_en:** Spanish (native), English (intermediate; reading comprehension and fluent conversation)
-- **availability_es:** Jornada completa; modalidad remota o presencial (confirmado por el usuario el 12 de diciembre de 2026).
-- **availability_en:** Full-time; remote or on-site (confirmed by the user on December 12, 2026).
+- **availability_es:** Jornada completa (confirmado por el usuario el 12 de diciembre de 2026).
+- **availability_en:** Full-time (confirmed by the user on December 12, 2026).
 - **not_confirmed:** Movilidad propia.
 
 ## Guía para adaptar este documento con IA

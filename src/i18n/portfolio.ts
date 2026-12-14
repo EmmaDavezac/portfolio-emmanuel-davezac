@@ -110,8 +110,8 @@ export const portfolioCopy = {
       en: "Full Stack Developer",
     },
     availability: {
-      es: "Disponible para jornada completa · Remoto o presencial",
-      en: "Open to full-time roles · Remote or on-site",
+      es: "Disponible para jornada completa",
+      en: "Open to full-time roles",
     },
     bio: {
       es: "Desarrollo aplicaciones que resuelven problemas reales, desde la arquitectura del sistema hasta la experiencia del usuario. Me interesa construir soluciones útiles, mantenibles y pensadas para su uso cotidiano.",
@@ -311,7 +311,6 @@ export const portfolioCopy = {
           { label: { es: "Mitigación OWASP Top 10", en: "OWASP Top 10 Mitigation" }, projectSlugs: ["secure-campus"] },
           { label: { es: "Row Level Security", en: "Row Level Security" }, projectSlugs: ["secure-campus"] },
           { label: { es: "Análisis estático", en: "Static Analysis" }, projectSlugs: ["secure-campus"] },
-          { label: { es: "Defensa contra instrucciones maliciosas", en: "Defense Against Malicious Prompts" }, projectSlugs: ["secure-campus"] },
         ],
       },
       {
@@ -496,8 +495,8 @@ export const portfolioCopy = {
     eyebrow: { es: "Contacto/", en: "Contact/" },
     heading: { es: "¿Hablamos sobre una oportunidad?", en: "Let’s discuss an opportunity" },
     subtitle: {
-      es: "Busco oportunidades Full Stack de jornada completa, en modalidad remota o presencial. Escribime y coordinamos una conversación.",
-      en: "I’m open to full-time Full Stack opportunities, remote or on-site. Email me and let’s talk.",
+      es: "Busco oportunidades Full Stack de jornada completa. Escribime y coordinamos una conversación.",
+      en: "I’m open to full-time Full Stack opportunities. Email me and let’s talk.",
     },
     copyAria: {
       es: "Copiar email al portapapeles",
